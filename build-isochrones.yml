@@ -1,0 +1,57 @@
+name: Générer les isochrones piétons V2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - data/stations-v2.json
+      - tools/patch_index.py
+      - tools/generate_isochrones.py
+      - tools/validate_isochrones.py
+      - tools/requirements.txt
+      - .github/workflows/build-isochrones.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: static-isochrones-v2
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Installer les dépendances
+        run: pip install -r tools/requirements.txt
+      - name: Brancher la V2 sans remplacer l’application scolaire
+        run: python tools/patch_index.py index.html
+      - name: Calculer sur le réseau piéton réel
+        run: python tools/generate_isochrones.py
+      - name: Contrôler les 6 gares et les 18 géométries
+        run: python tools/validate_isochrones.py data/isochrones-pietons.geojson
+      - name: Conserver aussi un artefact vérifiable
+        uses: actions/upload-artifact@v4
+        with:
+          name: isochrones-pietons-v2
+          path: |
+            data/isochrones-pietons.geojson
+            data/isochrones-generation-report.json
+      - name: Enregistrer le GeoJSON dans le dépôt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html data/isochrones-pietons.geojson data/isochrones-generation-report.json
+          if git diff --cached --quiet; then
+            echo "Aucune modification."
+          else
+            git commit -m "Build: pré-calcul des isochrones piétons V2"
+            git push
+          fi
