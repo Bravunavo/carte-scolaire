@@ -1,0 +1,17 @@
+{
+  "type": "FeatureCollection",
+  "name": "Six gares RER B — référence V3",
+  "metadata": {
+    "purpose": "Seed points used only to discover and validate nearby mapped OSM station accesses",
+    "coordinate_crs": "EPSG:4326",
+    "note": "The generator prefers explicit OSM entrance nodes and records every snap in the report."
+  },
+  "features": [
+    {"type":"Feature","properties":{"id":"robinson","name":"Robinson","line":"RER B"},"geometry":{"type":"Point","coordinates":[2.281111,48.780278]}},
+    {"type":"Feature","properties":{"id":"sceaux","name":"Sceaux","line":"RER B"},"geometry":{"type":"Point","coordinates":[2.297143,48.781471]}},
+    {"type":"Feature","properties":{"id":"bourg-la-reine","name":"Bourg-la-Reine","line":"RER B"},"geometry":{"type":"Point","coordinates":[2.312222,48.780278]}},
+    {"type":"Feature","properties":{"id":"parc-de-sceaux","name":"Parc de Sceaux","line":"RER B"},"geometry":{"type":"Point","coordinates":[2.310278,48.770556]}},
+    {"type":"Feature","properties":{"id":"la-croix-de-berny","name":"La Croix de Berny","line":"RER B"},"geometry":{"type":"Point","coordinates":[2.304722,48.762500]}},
+    {"type":"Feature","properties":{"id":"antony","name":"Antony","line":"RER B"},"geometry":{"type":"Point","coordinates":[2.300717,48.754378]}}
+  ]
+}
