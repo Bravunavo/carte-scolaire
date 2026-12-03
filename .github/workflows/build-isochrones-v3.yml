@@ -1,0 +1,123 @@
+name: Générer les isochrones piétons V3
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/generate_isochrones_v3.py"
+      - "tools/validate_isochrones_v3.py"
+      - "tools/patch_index_v3.py"
+      - "tools/requirements-v3.txt"
+      - "data/stations-rer-b-v3.geojson"
+      - ".github/workflows/build-isochrones-v3.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: isochrones-v3
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      PBF_URL: https://download.geofabrik.de/europe/france/ile-de-france-latest.osm.pbf
+      LOCAL_PBF: osm/ile-de-france-latest.osm.pbf
+      CACHE_PBF: .cache/osm/ile-de-france-latest.osm.pbf
+      EXTRACT_PBF: .cache/osm/sud92.osm.pbf
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements-v3.txt
+
+      - name: Installer osmium-tool et les bibliothèques Python
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends osmium-tool
+          python -m pip install --upgrade pip
+          python -m pip install -r tools/requirements-v3.txt
+
+      - name: Définir la clé hebdomadaire du cache OSM
+        id: cachekey
+        shell: bash
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+
+      - name: Restaurer le fichier OSM pré-téléchargé
+        if: ${{ !hashFiles('osm/ile-de-france-latest.osm.pbf') }}
+        uses: actions/cache@v4
+        with:
+          path: .cache/osm/ile-de-france-latest.osm.pbf
+          key: idf-osm-pbf-${{ steps.cachekey.outputs.week }}
+          restore-keys: |
+            idf-osm-pbf-
+
+      - name: Télécharger l'extrait régional OSM si absent
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/osm
+          if [[ -s "$LOCAL_PBF" ]]; then
+            cp "$LOCAL_PBF" "$CACHE_PBF"
+            echo "Utilisation du PBF fourni dans osm/."
+          elif [[ ! -s "$CACHE_PBF" ]]; then
+            echo "Téléchargement direct Geofabrik (aucun appel Overpass)."
+            curl --fail --location --retry 6 --retry-all-errors --connect-timeout 30 \
+              --output "$CACHE_PBF.part" "$PBF_URL"
+            mv "$CACHE_PBF.part" "$CACHE_PBF"
+          else
+            echo "Utilisation du PBF déjà pré-téléchargé dans le cache GitHub."
+          fi
+          test "$(stat -c%s "$CACHE_PBF")" -gt 100000000
+          osmium fileinfo -e "$CACHE_PBF" | sed -n '1,35p'
+
+      - name: Extraire uniquement le secteur utile
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f "$EXTRACT_PBF"
+          # Emprise généreuse: Sceaux, Bourg-la-Reine, nord d'Antony et 15 min à pied.
+          osmium extract --strategy=complete_ways \
+            --bbox=2.235,48.720,2.355,48.820 \
+            --output="$EXTRACT_PBF" --overwrite "$CACHE_PBF"
+          test "$(stat -c%s "$EXTRACT_PBF")" -gt 1000000
+          osmium check-refs "$EXTRACT_PBF"
+
+      - name: Calculer sur le réseau piéton local
+        run: |
+          python tools/generate_isochrones_v3.py \
+            --pbf "$EXTRACT_PBF" \
+            --stations data/stations-rer-b-v3.geojson \
+            --output data/isochrones-pietons.geojson \
+            --report data/isochrones-v3-report.json
+
+      - name: Valider les 6 gares et les 12 polygones
+        run: |
+          python tools/validate_isochrones_v3.py \
+            --geojson data/isochrones-pietons.geojson \
+            --report data/isochrones-v3-report.json \
+            --stations data/stations-rer-b-v3.geojson
+
+      - name: Brancher V3 sur l'application existante
+        run: python tools/patch_index_v3.py index.html
+
+      - name: Publier les polygones statiques dans le dépôt
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html data/isochrones-pietons.geojson data/isochrones-v3-report.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement à publier."
+          else
+            git commit -m "Générer les isochrones piétons V3"
+            git push
+          fi
