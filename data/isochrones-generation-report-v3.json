@@ -1,0 +1,1201 @@
+{
+  "status": "GENERATED",
+  "generated_at": "2026-12-03T14:30:26+00:00",
+  "pbf": "osm/sud92-rer-b.osm.pbf",
+  "pbf_bytes": 10040813,
+  "graph_nodes": 97126,
+  "graph_edges": 110139,
+  "ways_seen": 115094,
+  "ways_kept": 27085,
+  "stations": [
+    {
+      "station_id": "robinson",
+      "station_name": "Robinson",
+      "source_nodes": [
+        452166994,
+        2430198757,
+        2432677627,
+        2432685623,
+        2432861726,
+        3586879725,
+        3586879726,
+        4579324572,
+        6092842167,
+        6287227449,
+        11517065172,
+        12076125768,
+        12077256475,
+        12077256480,
+        12590963594,
+        12591023601,
+        14264461523,
+        14334896425
+      ],
+      "access_evidence": [
+        {
+          "osm_id": 452166994,
+          "lon": 2.2814555,
+          "lat": 48.7795831,
+          "name": "Gare de Robinson",
+          "kind": "stop_position",
+          "station_distance_m": 80.9,
+          "network_snap_m": 0.0,
+          "network_node": 452166994
+        },
+        {
+          "osm_id": 1039320594,
+          "lon": 2.2812102,
+          "lat": 48.7800971,
+          "name": "Robinson",
+          "kind": "station",
+          "station_distance_m": 21.3,
+          "network_snap_m": 5.3,
+          "network_node": 12076125768
+        },
+        {
+          "osm_id": 1472376611,
+          "lon": 2.2811345,
+          "lat": 48.7801208,
+          "name": "Robinson",
+          "kind": "stop",
+          "station_distance_m": 17.5,
+          "network_snap_m": 7.9,
+          "network_node": 12076125768
+        },
+        {
+          "osm_id": 2430198757,
+          "lon": 2.2803827,
+          "lat": 48.7797166,
+          "name": "Gare de Robinson",
+          "kind": "stop_position",
+          "station_distance_m": 81.9,
+          "network_snap_m": 0.0,
+          "network_node": 2430198757
+        },
+        {
+          "osm_id": 2432677627,
+          "lon": 2.2819525,
+          "lat": 48.7831457,
+          "name": "Carrefour des Mouillebœufs",
+          "kind": "stop_position",
+          "station_distance_m": 323.0,
+          "network_snap_m": 0.0,
+          "network_node": 2432677627
+        },
+        {
+          "osm_id": 2432685623,
+          "lon": 2.2804719,
+          "lat": 48.779986,
+          "name": "Gare de Robinson",
+          "kind": "stop_position",
+          "station_distance_m": 56.9,
+          "network_snap_m": 0.0,
+          "network_node": 2432685623
+        },
+        {
+          "osm_id": 2432861726,
+          "lon": 2.2840732,
+          "lat": 48.7790241,
+          "name": "Cimetière de Sceaux",
+          "kind": "stop_position",
+          "station_distance_m": 257.8,
+          "network_snap_m": 0.0,
+          "network_node": 2432861726
+        },
+        {
+          "osm_id": 3586879725,
+          "lon": 2.2815292,
+          "lat": 48.7794274,
+          "name": "Gare de Robinson",
+          "kind": "stop_position",
+          "station_distance_m": 98.9,
+          "network_snap_m": 0.0,
+          "network_node": 3586879725
+        },
+        {
+          "osm_id": 3586879726,
+          "lon": 2.2814917,
+          "lat": 48.7797596,
+          "name": "Gare de Robinson",
+          "kind": "stop_position",
+          "station_distance_m": 63.7,
+          "network_snap_m": 0.0,
+          "network_node": 3586879726
+        },
+        {
+          "osm_id": 4579324572,
+          "lon": 2.2833547,
+          "lat": 48.7790217,
+          "name": "Cimetière de Sceaux",
+          "kind": "stop_position",
+          "station_distance_m": 215.4,
+          "network_snap_m": 0.0,
+          "network_node": 4579324572
+        },
+        {
+          "osm_id": 5836856820,
+          "lon": 2.2812805,
+          "lat": 48.7800841,
+          "name": "Robinson",
+          "kind": "stop",
+          "station_distance_m": 24.8,
+          "network_snap_m": 8.4,
+          "network_node": 12076125768
+        },
+        {
+          "osm_id": 5836856822,
+          "lon": 2.2813294,
+          "lat": 48.780073,
+          "name": "Robinson",
+          "kind": "stop",
+          "station_distance_m": 27.8,
+          "network_snap_m": 11.5,
+          "network_node": 12590963594
+        },
+        {
+          "osm_id": 6092842167,
+          "lon": 2.2800939,
+          "lat": 48.7793215,
+          "name": "Gare de Robinson",
+          "kind": "stop_position",
+          "station_distance_m": 129.4,
+          "network_snap_m": 0.0,
+          "network_node": 6092842167
+        },
+        {
+          "osm_id": 6287227449,
+          "lon": 2.2815291,
+          "lat": 48.7800319,
+          "name": "Avenue de la Gare",
+          "kind": "subway_entrance",
+          "station_distance_m": 41.0,
+          "network_snap_m": 0.0,
+          "network_node": 6287227449
+        },
+        {
+          "osm_id": 11517065172,
+          "lon": 2.2817483,
+          "lat": 48.7794434,
+          "name": "Gare de Robinson",
+          "kind": "stop_position",
+          "station_distance_m": 103.4,
+          "network_snap_m": 0.0,
+          "network_node": 11517065172
+        },
+        {
+          "osm_id": 12077256475,
+          "lon": 2.2804007,
+          "lat": 48.7794729,
+          "name": "Avenue Jules Guesde",
+          "kind": "subway_entrance",
+          "station_distance_m": 103.1,
+          "network_snap_m": 0.0,
+          "network_node": 12077256475
+        },
+        {
+          "osm_id": 12077256480,
+          "lon": 2.2803855,
+          "lat": 48.7794359,
+          "name": "Avenue Jules Guesde",
+          "kind": "subway_entrance",
+          "station_distance_m": 107.2,
+          "network_snap_m": 0.0,
+          "network_node": 12077256480
+        },
+        {
+          "osm_id": 12591023601,
+          "lon": 2.2813324,
+          "lat": 48.779806,
+          "name": "Avenue de la Gare",
+          "kind": "subway_entrance",
+          "station_distance_m": 54.6,
+          "network_snap_m": 0.0,
+          "network_node": 12591023601
+        },
+        {
+          "osm_id": 14264461523,
+          "lon": 2.2817948,
+          "lat": 48.7803329,
+          "name": "Gare de Robinson",
+          "kind": "stop_position",
+          "station_distance_m": 50.5,
+          "network_snap_m": 0.0,
+          "network_node": 14264461523
+        },
+        {
+          "osm_id": 14334896425,
+          "lon": 2.2803263,
+          "lat": 48.7795533,
+          "name": "Gare de Robinson",
+          "kind": "stop_position",
+          "station_distance_m": 98.6,
+          "network_snap_m": 0.0,
+          "network_node": 14334896425
+        }
+      ],
+      "maximum_snap_m": 11.5,
+      "reachable_nodes_600s": 3405,
+      "reachable_nodes_900s": 6768
+    },
+    {
+      "station_id": "sceaux",
+      "station_name": "Sceaux",
+      "source_nodes": [
+        296235795,
+        297324503,
+        1472451970,
+        1490073963,
+        4607627201,
+        4607627204,
+        4964465840,
+        6761581189,
+        6816795016,
+        12591005336,
+        12591005344
+      ],
+      "access_evidence": [
+        {
+          "osm_id": 296235795,
+          "lon": 2.2934803,
+          "lat": 48.7817983,
+          "name": "Rue du Lycée",
+          "kind": "stop_position",
+          "station_distance_m": 271.1,
+          "network_snap_m": 0.0,
+          "network_node": 296235795
+        },
+        {
+          "osm_id": 297324503,
+          "lon": 2.2975045,
+          "lat": 48.7784952,
+          "name": "Église de Sceaux",
+          "kind": "stop_position",
+          "station_distance_m": 330.0,
+          "network_snap_m": 0.0,
+          "network_node": 297324503
+        },
+        {
+          "osm_id": 1472451990,
+          "lon": 2.2968419,
+          "lat": 48.7816841,
+          "name": "Sceaux",
+          "kind": "stop",
+          "station_distance_m": 32.3,
+          "network_snap_m": 14.3,
+          "network_node": 1490073963
+        },
+        {
+          "osm_id": 1490073953,
+          "lon": 2.2993636,
+          "lat": 48.7809901,
+          "name": "Sceaux",
+          "kind": "stop",
+          "station_distance_m": 171.4,
+          "network_snap_m": 27.9,
+          "network_node": 6761581189
+        },
+        {
+          "osm_id": 4607627201,
+          "lon": 2.2934691,
+          "lat": 48.7834358,
+          "name": "Fontenay",
+          "kind": "stop_position",
+          "station_distance_m": 346.2,
+          "network_snap_m": 0.0,
+          "network_node": 4607627201
+        },
+        {
+          "osm_id": 4607627204,
+          "lon": 2.2933796,
+          "lat": 48.7815178,
+          "name": "Rue du Lycée",
+          "kind": "stop_position",
+          "station_distance_m": 276.2,
+          "network_snap_m": 0.0,
+          "network_node": 4607627204
+        },
+        {
+          "osm_id": 4964465840,
+          "lon": 2.2966116,
+          "lat": 48.784593,
+          "name": "Léon Blum",
+          "kind": "stop_position",
+          "station_distance_m": 347.3,
+          "network_snap_m": 0.0,
+          "network_node": 4964465840
+        },
+        {
+          "osm_id": 5837300554,
+          "lon": 2.2974266,
+          "lat": 48.7814457,
+          "name": "Sceaux",
+          "kind": "station",
+          "station_distance_m": 21.0,
+          "network_snap_m": 11.9,
+          "network_node": 1472451970
+        },
+        {
+          "osm_id": 6816795016,
+          "lon": 2.2989589,
+          "lat": 48.7811693,
+          "name": "Avenue Raymond Poincaré",
+          "kind": "train_station_entrance",
+          "station_distance_m": 137.3,
+          "network_snap_m": 0.0,
+          "network_node": 6816795016
+        },
+        {
+          "osm_id": 12591005336,
+          "lon": 2.2971555,
+          "lat": 48.7813801,
+          "name": "Rue Jean Mascré",
+          "kind": "train_station_entrance",
+          "station_distance_m": 10.1,
+          "network_snap_m": 0.0,
+          "network_node": 12591005336
+        },
+        {
+          "osm_id": 12591005344,
+          "lon": 2.2972744,
+          "lat": 48.7816182,
+          "name": "Rue Jean-Louis Sinet",
+          "kind": "train_station_entrance",
+          "station_distance_m": 18.9,
+          "network_snap_m": 0.0,
+          "network_node": 12591005344
+        }
+      ],
+      "maximum_snap_m": 27.9,
+      "reachable_nodes_600s": 3530,
+      "reachable_nodes_900s": 6523
+    },
+    {
+      "station_id": "bourg-la-reine",
+      "station_name": "Bourg-la-Reine",
+      "source_nodes": [
+        256680708,
+        2079138769,
+        2502799398,
+        3467901036,
+        5100644570,
+        5330075296,
+        5330075298,
+        5337698254,
+        6964693790,
+        7816287744,
+        8142426958,
+        8142426959,
+        9459342398,
+        10596383360,
+        13860019299
+      ],
+      "access_evidence": [
+        {
+          "osm_id": 21310901,
+          "lon": 2.3118803,
+          "lat": 48.7792085,
+          "name": "Bourg-la-Reine",
+          "kind": "stop",
+          "station_distance_m": 120.9,
+          "network_snap_m": 14.3,
+          "network_node": 10596383360
+        },
+        {
+          "osm_id": 166004562,
+          "lon": 2.3110726,
+          "lat": 48.7794674,
+          "name": "Bourg-la-Reine",
+          "kind": "stop",
+          "station_distance_m": 123.0,
+          "network_snap_m": 13.3,
+          "network_node": 256680708
+        },
+        {
+          "osm_id": 1039322015,
+          "lon": 2.312232,
+          "lat": 48.7802471,
+          "name": "Bourg-la-Reine",
+          "kind": "station",
+          "station_distance_m": 3.5,
+          "network_snap_m": 6.6,
+          "network_node": 6964693790
+        },
+        {
+          "osm_id": 1321469056,
+          "lon": 2.3126649,
+          "lat": 48.7809903,
+          "name": "Bourg-la-Reine",
+          "kind": "stop",
+          "station_distance_m": 85.2,
+          "network_snap_m": 39.0,
+          "network_node": 7816287744
+        },
+        {
+          "osm_id": 1321472702,
+          "lon": 2.3124249,
+          "lat": 48.7810827,
+          "name": "Bourg-la-Reine",
+          "kind": "stop",
+          "station_distance_m": 90.2,
+          "network_snap_m": 57.3,
+          "network_node": 7816287744
+        },
+        {
+          "osm_id": 2079138769,
+          "lon": 2.3153956,
+          "lat": 48.7796608,
+          "name": "Condorcet - Mairie RER",
+          "kind": "stop_position",
+          "station_distance_m": 242.6,
+          "network_snap_m": 0.0,
+          "network_node": 2079138769
+        },
+        {
+          "osm_id": 2502799398,
+          "lon": 2.3126674,
+          "lat": 48.7802447,
+          "name": "Place de la Gare",
+          "kind": "subway_entrance",
+          "station_distance_m": 32.9,
+          "network_snap_m": 0.0,
+          "network_node": 2502799398
+        },
+        {
+          "osm_id": 3467901036,
+          "lon": 2.3117747,
+          "lat": 48.7802208,
+          "name": "Rue des Blagis",
+          "kind": "subway_entrance",
+          "station_distance_m": 33.4,
+          "network_snap_m": 0.0,
+          "network_node": 3467901036
+        },
+        {
+          "osm_id": 5100644570,
+          "lon": 2.3127952,
+          "lat": 48.7800129,
+          "name": "Rue André Theuriet",
+          "kind": "subway_entrance",
+          "station_distance_m": 51.3,
+          "network_snap_m": 0.0,
+          "network_node": 5100644570
+        },
+        {
+          "osm_id": 5330075296,
+          "lon": 2.3135782,
+          "lat": 48.7772927,
+          "name": "Petit Chambord - Lycée Lakanal",
+          "kind": "stop_position",
+          "station_distance_m": 344.7,
+          "network_snap_m": 0.0,
+          "network_node": 5330075296
+        },
+        {
+          "osm_id": 5330075298,
+          "lon": 2.3149654,
+          "lat": 48.7827208,
+          "name": "Rue du 8 Mai 1945",
+          "kind": "stop_position",
+          "station_distance_m": 336.8,
+          "network_snap_m": 0.0,
+          "network_node": 5330075298
+        },
+        {
+          "osm_id": 5337698254,
+          "lon": 2.3149526,
+          "lat": 48.7787677,
+          "name": "Condorcet - Mairie RER",
+          "kind": "stop_position",
+          "station_distance_m": 260.8,
+          "network_snap_m": 0.0,
+          "network_node": 5337698254
+        },
+        {
+          "osm_id": 7844259986,
+          "lon": 2.3139785,
+          "lat": 48.7810698,
+          "name": "Bourg-la-Reine RER",
+          "kind": "stop_position",
+          "station_distance_m": 155.8,
+          "network_snap_m": 5.8,
+          "network_node": 13860019299
+        },
+        {
+          "osm_id": 8142426958,
+          "lon": 2.3131886,
+          "lat": 48.7800771,
+          "name": "Bourg-la-Reine RER",
+          "kind": "stop_position",
+          "station_distance_m": 74.3,
+          "network_snap_m": 0.0,
+          "network_node": 8142426958
+        },
+        {
+          "osm_id": 8142426959,
+          "lon": 2.3133611,
+          "lat": 48.7802124,
+          "name": "Bourg-la-Reine RER",
+          "kind": "stop_position",
+          "station_distance_m": 83.9,
+          "network_snap_m": 0.0,
+          "network_node": 8142426959
+        },
+        {
+          "osm_id": 9459342398,
+          "lon": 2.313499,
+          "lat": 48.7790777,
+          "name": "Bourg-la-Reine RER",
+          "kind": "stop_position",
+          "station_distance_m": 162.4,
+          "network_snap_m": 0.0,
+          "network_node": 9459342398
+        }
+      ],
+      "maximum_snap_m": 57.3,
+      "reachable_nodes_600s": 3026,
+      "reachable_nodes_900s": 7608
+    },
+    {
+      "station_id": "parc-de-sceaux",
+      "station_name": "Parc de Sceaux",
+      "source_nodes": [
+        2211328733,
+        2211328735,
+        5330075294,
+        5330095733,
+        5335473886,
+        7248414136,
+        8455145462,
+        11239764687
+      ],
+      "access_evidence": [
+        {
+          "osm_id": 1321415677,
+          "lon": 2.3101765,
+          "lat": 48.7705642,
+          "name": "Parc de Sceaux",
+          "kind": "stop",
+          "station_distance_m": 7.5,
+          "network_snap_m": 6.3,
+          "network_node": 2211328735
+        },
+        {
+          "osm_id": 1321415811,
+          "lon": 2.3094778,
+          "lat": 48.7685769,
+          "name": "Parc de Sceaux",
+          "kind": "stop",
+          "station_distance_m": 226.5,
+          "network_snap_m": 40.7,
+          "network_node": 7248414136
+        },
+        {
+          "osm_id": 3523946654,
+          "lon": 2.3101875,
+          "lat": 48.7705015,
+          "name": "Parc de Sceaux",
+          "kind": "station",
+          "station_distance_m": 9.0,
+          "network_snap_m": 4.9,
+          "network_node": 2211328733
+        },
+        {
+          "osm_id": 5330075294,
+          "lon": 2.311561,
+          "lat": 48.77024,
+          "name": "La Fontaine",
+          "kind": "stop_position",
+          "station_distance_m": 100.4,
+          "network_snap_m": 0.0,
+          "network_node": 5330075294
+        },
+        {
+          "osm_id": 5330095733,
+          "lon": 2.3128504,
+          "lat": 48.7731183,
+          "name": "Les Cottages",
+          "kind": "stop_position",
+          "station_distance_m": 340.4,
+          "network_snap_m": 0.0,
+          "network_node": 5330095733
+        },
+        {
+          "osm_id": 5335473886,
+          "lon": 2.3122173,
+          "lat": 48.770764,
+          "name": "La Fontaine",
+          "kind": "stop_position",
+          "station_distance_m": 144.1,
+          "network_snap_m": 0.0,
+          "network_node": 5335473886
+        },
+        {
+          "osm_id": 8455145462,
+          "lon": 2.310226,
+          "lat": 48.77075,
+          "name": "",
+          "kind": "train_station_entrance",
+          "station_distance_m": 21.8,
+          "network_snap_m": 0.0,
+          "network_node": 8455145462
+        },
+        {
+          "osm_id": 11239764687,
+          "lon": 2.3122684,
+          "lat": 48.7706764,
+          "name": "La Fontaine",
+          "kind": "stop_position",
+          "station_distance_m": 146.6,
+          "network_snap_m": 0.0,
+          "network_node": 11239764687
+        }
+      ],
+      "maximum_snap_m": 40.7,
+      "reachable_nodes_600s": 1985,
+      "reachable_nodes_900s": 4601
+    },
+    {
+      "station_id": "la-croix-de-berny",
+      "station_name": "La Croix de Berny",
+      "source_nodes": [
+        420441387,
+        1377830929,
+        1377830985,
+        5330075291,
+        5330075292,
+        5335473891,
+        5335473892,
+        6242668587,
+        6514818832,
+        7798869861,
+        9556798170,
+        9556801141,
+        10764328331,
+        11038054466,
+        11038054470,
+        11272628329,
+        11272628330,
+        11272628331
+      ],
+      "access_evidence": [
+        {
+          "osm_id": 420441387,
+          "lon": 2.3027117,
+          "lat": 48.7623808,
+          "name": "La Croix de Berny RER",
+          "kind": "stop_position",
+          "station_distance_m": 148.1,
+          "network_snap_m": 0.0,
+          "network_node": 420441387
+        },
+        {
+          "osm_id": 3521306585,
+          "lon": 2.3046205,
+          "lat": 48.7623149,
+          "name": "La Croix de Berny",
+          "kind": "station",
+          "station_distance_m": 21.8,
+          "network_snap_m": 18.9,
+          "network_node": 9556801141
+        },
+        {
+          "osm_id": 5230865918,
+          "lon": 2.3051379,
+          "lat": 48.7629109,
+          "name": "Antony - La Croix de Berny RER",
+          "kind": "stop_position",
+          "station_distance_m": 54.7,
+          "network_snap_m": 11.2,
+          "network_node": 1377830985
+        },
+        {
+          "osm_id": 5330075291,
+          "lon": 2.3076308,
+          "lat": 48.760094,
+          "name": "Morteaux",
+          "kind": "stop_position",
+          "station_distance_m": 341.0,
+          "network_snap_m": 0.0,
+          "network_node": 5330075291
+        },
+        {
+          "osm_id": 5330075292,
+          "lon": 2.3084698,
+          "lat": 48.7622393,
+          "name": "Général de Gaulle - Croix de Berny",
+          "kind": "stop_position",
+          "station_distance_m": 276.5,
+          "network_snap_m": 0.0,
+          "network_node": 5330075292
+        },
+        {
+          "osm_id": 5335473891,
+          "lon": 2.3086012,
+          "lat": 48.7625653,
+          "name": "Général de Gaulle - Croix de Berny",
+          "kind": "stop_position",
+          "station_distance_m": 284.7,
+          "network_snap_m": 0.0,
+          "network_node": 5335473891
+        },
+        {
+          "osm_id": 5335473892,
+          "lon": 2.3077013,
+          "lat": 48.7602749,
+          "name": "Morteaux",
+          "kind": "stop_position",
+          "station_distance_m": 329.1,
+          "network_snap_m": 0.0,
+          "network_node": 5335473892
+        },
+        {
+          "osm_id": 5836393495,
+          "lon": 2.3045946,
+          "lat": 48.7624432,
+          "name": "La Croix de Berny",
+          "kind": "stop_position",
+          "station_distance_m": 11.3,
+          "network_snap_m": 17.7,
+          "network_node": 11038054466
+        },
+        {
+          "osm_id": 5836393496,
+          "lon": 2.303714,
+          "lat": 48.760557,
+          "name": "La Croix de Berny",
+          "kind": "stop_position",
+          "station_distance_m": 227.2,
+          "network_snap_m": 29.6,
+          "network_node": 1377830929
+        },
+        {
+          "osm_id": 6242668587,
+          "lon": 2.3030509,
+          "lat": 48.7619718,
+          "name": "La Croix de Berny RER",
+          "kind": "stop_position",
+          "station_distance_m": 135.8,
+          "network_snap_m": 0.0,
+          "network_node": 6242668587
+        },
+        {
+          "osm_id": 6514818832,
+          "lon": 2.3028159,
+          "lat": 48.7617502,
+          "name": "La Croix de Berny RER",
+          "kind": "stop_position",
+          "station_distance_m": 162.6,
+          "network_snap_m": 0.0,
+          "network_node": 6514818832
+        },
+        {
+          "osm_id": 7729051360,
+          "lon": 2.3031747,
+          "lat": 48.7627659,
+          "name": "La Croix de Berny - Parc de Sceaux",
+          "kind": "tram_stop",
+          "station_distance_m": 117.3,
+          "network_snap_m": 3.3,
+          "network_node": 10764328331
+        },
+        {
+          "osm_id": 7798869861,
+          "lon": 2.308306,
+          "lat": 48.7638187,
+          "name": "Général de Gaulle - Croix de Berny",
+          "kind": "stop_position",
+          "station_distance_m": 300.6,
+          "network_snap_m": 0.0,
+          "network_node": 7798869861
+        },
+        {
+          "osm_id": 8434639502,
+          "lon": 2.3031942,
+          "lat": 48.7627362,
+          "name": "La Croix de Berny - Parc de Sceaux",
+          "kind": "tram_stop",
+          "station_distance_m": 115.1,
+          "network_snap_m": 6.9,
+          "network_node": 10764328331
+        },
+        {
+          "osm_id": 9556798170,
+          "lon": 2.3049716,
+          "lat": 48.7623374,
+          "name": "",
+          "kind": "train_station_entrance",
+          "station_distance_m": 25.7,
+          "network_snap_m": 0.0,
+          "network_node": 9556798170
+        },
+        {
+          "osm_id": 11038054470,
+          "lon": 2.3043456,
+          "lat": 48.7626175,
+          "name": "",
+          "kind": "train_station_entrance",
+          "station_distance_m": 30.5,
+          "network_snap_m": 0.0,
+          "network_node": 11038054470
+        },
+        {
+          "osm_id": 11272628329,
+          "lon": 2.303512,
+          "lat": 48.7625814,
+          "name": "",
+          "kind": "stop_position",
+          "station_distance_m": 89.2,
+          "network_snap_m": 0.0,
+          "network_node": 11272628329
+        },
+        {
+          "osm_id": 11272628330,
+          "lon": 2.3039138,
+          "lat": 48.7626831,
+          "name": "La Croix de Berny RER",
+          "kind": "stop_position",
+          "station_distance_m": 62.7,
+          "network_snap_m": 0.0,
+          "network_node": 11272628330
+        },
+        {
+          "osm_id": 11272628331,
+          "lon": 2.3041375,
+          "lat": 48.76274,
+          "name": "La Croix de Berny RER",
+          "kind": "stop_position",
+          "station_distance_m": 50.4,
+          "network_snap_m": 0.0,
+          "network_node": 11272628331
+        }
+      ],
+      "maximum_snap_m": 29.6,
+      "reachable_nodes_600s": 3260,
+      "reachable_nodes_900s": 6408
+    },
+    {
+      "station_id": "antony",
+      "station_name": "Antony",
+      "source_nodes": [
+        1617717448,
+        2012582849,
+        2321324441,
+        2432900139,
+        3790444867,
+        4202469413,
+        5173721621,
+        5333975788,
+        5334472604,
+        5348819178,
+        6004329179,
+        6055573931,
+        6068901950,
+        6246821725,
+        11291820544,
+        11336607461,
+        11371853147,
+        11384447538,
+        11384447539,
+        11449886245,
+        11492273769,
+        12525771949,
+        12525771979
+      ],
+      "access_evidence": [
+        {
+          "osm_id": 1193726245,
+          "lon": 2.3010716,
+          "lat": 48.7551814,
+          "name": "Antony",
+          "kind": "stop",
+          "station_distance_m": 92.5,
+          "network_snap_m": 11.9,
+          "network_node": 12525771979
+        },
+        {
+          "osm_id": 1193726254,
+          "lon": 2.3004751,
+          "lat": 48.7536502,
+          "name": "Antony",
+          "kind": "stop",
+          "station_distance_m": 82.4,
+          "network_snap_m": 6.8,
+          "network_node": 11492273769
+        },
+        {
+          "osm_id": 1617717448,
+          "lon": 2.3010135,
+          "lat": 48.7554332,
+          "name": "Antony RER",
+          "kind": "stop_position",
+          "station_distance_m": 118.7,
+          "network_snap_m": 0.0,
+          "network_node": 1617717448
+        },
+        {
+          "osm_id": 2012582849,
+          "lon": 2.3015586,
+          "lat": 48.7554001,
+          "name": "Antony RER",
+          "kind": "stop_position",
+          "station_distance_m": 128.8,
+          "network_snap_m": 0.0,
+          "network_node": 2012582849
+        },
+        {
+          "osm_id": 2432900139,
+          "lon": 2.3013671,
+          "lat": 48.7552029,
+          "name": "Antony RER",
+          "kind": "stop_position",
+          "station_distance_m": 102.9,
+          "network_snap_m": 0.0,
+          "network_node": 2432900139
+        },
+        {
+          "osm_id": 3530835622,
+          "lon": 2.3009651,
+          "lat": 48.7549273,
+          "name": "Antony",
+          "kind": "station",
+          "station_distance_m": 63.4,
+          "network_snap_m": 24.8,
+          "network_node": 2321324441
+        },
+        {
+          "osm_id": 3790444652,
+          "lon": 2.300948,
+          "lat": 48.755097,
+          "name": "Boulevard Pierre Brossolette",
+          "kind": "subway_entrance",
+          "station_distance_m": 81.3,
+          "network_snap_m": 21.2,
+          "network_node": 12525771979
+        },
+        {
+          "osm_id": 4202469413,
+          "lon": 2.3001223,
+          "lat": 48.7538882,
+          "name": "Gare d'Antony",
+          "kind": "stop_position",
+          "station_distance_m": 69.5,
+          "network_snap_m": 0.0,
+          "network_node": 4202469413
+        },
+        {
+          "osm_id": 5173721621,
+          "lon": 2.3021172,
+          "lat": 48.7559975,
+          "name": "Antony RER",
+          "kind": "stop_position",
+          "station_distance_m": 206.4,
+          "network_snap_m": 0.0,
+          "network_node": 5173721621
+        },
+        {
+          "osm_id": 5333975788,
+          "lon": 2.3047954,
+          "lat": 48.7528424,
+          "name": "Auguste Mounié - Division Leclerc",
+          "kind": "stop_position",
+          "station_distance_m": 344.0,
+          "network_snap_m": 0.0,
+          "network_node": 5333975788
+        },
+        {
+          "osm_id": 5334472604,
+          "lon": 2.3053593,
+          "lat": 48.7542402,
+          "name": "Auguste Mounié - Division Leclerc",
+          "kind": "stop_position",
+          "station_distance_m": 340.9,
+          "network_snap_m": 0.0,
+          "network_node": 5334472604
+        },
+        {
+          "osm_id": 5348819178,
+          "lon": 2.2980014,
+          "lat": 48.7564486,
+          "name": "Augusta Antony RER",
+          "kind": "stop_position",
+          "station_distance_m": 303.5,
+          "network_snap_m": 0.0,
+          "network_node": 5348819178
+        },
+        {
+          "osm_id": 5532880207,
+          "lon": 2.3010138,
+          "lat": 48.7548652,
+          "name": "Antony",
+          "kind": "stop",
+          "station_distance_m": 58.1,
+          "network_snap_m": 18.7,
+          "network_node": 2321324441
+        },
+        {
+          "osm_id": 5610973689,
+          "lon": 2.3008554,
+          "lat": 48.7546424,
+          "name": "Place René Cassin",
+          "kind": "subway_entrance",
+          "station_distance_m": 30.9,
+          "network_snap_m": 15.4,
+          "network_node": 3790444867
+        },
+        {
+          "osm_id": 6004329179,
+          "lon": 2.3013997,
+          "lat": 48.7555416,
+          "name": "Parc Bourdeau",
+          "kind": "subway_entrance",
+          "station_distance_m": 138.0,
+          "network_snap_m": 0.0,
+          "network_node": 6004329179
+        },
+        {
+          "osm_id": 6055573931,
+          "lon": 2.3014557,
+          "lat": 48.755445,
+          "name": "Antony RER",
+          "kind": "stop_position",
+          "station_distance_m": 129.8,
+          "network_snap_m": 0.0,
+          "network_node": 6055573931
+        },
+        {
+          "osm_id": 6068901950,
+          "lon": 2.3013707,
+          "lat": 48.7550119,
+          "name": "Antony RER",
+          "kind": "stop_position",
+          "station_distance_m": 84.9,
+          "network_snap_m": 0.0,
+          "network_node": 6068901950
+        },
+        {
+          "osm_id": 6246821725,
+          "lon": 2.3015266,
+          "lat": 48.7552638,
+          "name": "Antony RER",
+          "kind": "stop_position",
+          "station_distance_m": 114.5,
+          "network_snap_m": 0.0,
+          "network_node": 6246821725
+        },
+        {
+          "osm_id": 6336482014,
+          "lon": 2.3007969,
+          "lat": 48.7546529,
+          "name": "Place René Cassin",
+          "kind": "subway_entrance",
+          "station_distance_m": 30.9,
+          "network_snap_m": 11.0,
+          "network_node": 3790444867
+        },
+        {
+          "osm_id": 6336482015,
+          "lon": 2.300907,
+          "lat": 48.7546331,
+          "name": "Place René Cassin",
+          "kind": "subway_entrance",
+          "station_distance_m": 31.5,
+          "network_snap_m": 19.3,
+          "network_node": 3790444867
+        },
+        {
+          "osm_id": 9733722871,
+          "lon": 2.3010393,
+          "lat": 48.7548458,
+          "name": "Antony",
+          "kind": "stop",
+          "station_distance_m": 56.9,
+          "network_snap_m": 16.3,
+          "network_node": 2321324441
+        },
+        {
+          "osm_id": 11291820544,
+          "lon": 2.3022571,
+          "lat": 48.7523313,
+          "name": "Marché d'Antony",
+          "kind": "stop_position",
+          "station_distance_m": 252.9,
+          "network_snap_m": 0.0,
+          "network_node": 11291820544
+        },
+        {
+          "osm_id": 11336607461,
+          "lon": 2.3016415,
+          "lat": 48.7555512,
+          "name": "Antony RER",
+          "kind": "stop_position",
+          "station_distance_m": 146.4,
+          "network_snap_m": 0.0,
+          "network_node": 11336607461
+        },
+        {
+          "osm_id": 11371853147,
+          "lon": 2.3011305,
+          "lat": 48.7557003,
+          "name": "Augusta - Antony RER",
+          "kind": "stop_position",
+          "station_distance_m": 149.3,
+          "network_snap_m": 0.0,
+          "network_node": 11371853147
+        },
+        {
+          "osm_id": 11384447538,
+          "lon": 2.2966713,
+          "lat": 48.755048,
+          "name": "Théâtre - Mairie",
+          "kind": "stop_position",
+          "station_distance_m": 305.9,
+          "network_snap_m": 0.0,
+          "network_node": 11384447538
+        },
+        {
+          "osm_id": 11384447539,
+          "lon": 2.2970087,
+          "lat": 48.7547581,
+          "name": "Rue des Champs",
+          "kind": "stop_position",
+          "station_distance_m": 275.3,
+          "network_snap_m": 0.0,
+          "network_node": 11384447539
+        },
+        {
+          "osm_id": 11449886245,
+          "lon": 2.3014466,
+          "lat": 48.7552147,
+          "name": "Antony RER",
+          "kind": "stop_position",
+          "station_distance_m": 106.9,
+          "network_snap_m": 0.0,
+          "network_node": 11449886245
+        },
+        {
+          "osm_id": 12525771949,
+          "lon": 2.3012611,
+          "lat": 48.7552295,
+          "name": "Rue Velpeau",
+          "kind": "subway_entrance",
+          "station_distance_m": 102.2,
+          "network_snap_m": 0.0,
+          "network_node": 12525771949
+        },
+        {
+          "osm_id": 12525771961,
+          "lon": 2.3011728,
+          "lat": 48.7550588,
+          "name": "Rue Velpeau",
+          "kind": "subway_entrance",
+          "station_distance_m": 82.4,
+          "network_snap_m": 10.7,
+          "network_node": 12525771979
+        }
+      ],
+      "maximum_snap_m": 24.8,
+      "reachable_nodes_600s": 4031,
+      "reachable_nodes_900s": 7203
+    }
+  ]
+}
