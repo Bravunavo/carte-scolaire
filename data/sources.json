@@ -1,0 +1,119 @@
+[
+  {
+    "id": "annuaire",
+    "title": "Adresse et géolocalisation des établissements d’enseignement des premier et second degrés",
+    "publisher": "Ministère de l’Éducation nationale",
+    "url": "https://www.data.gouv.fr/datasets/adresse-et-geolocalisation-des-etablissements-denseignement-des-premier-et-second-degres",
+    "year": "mise à jour 2026",
+    "consulted": "2026-12-03",
+    "reliability": "A — officiel"
+  },
+  {
+    "id": "ivac",
+    "title": "Indicateurs de valeur ajoutée des collèges (IVAC)",
+    "publisher": "DEPP — Ministère de l’Éducation nationale",
+    "url": "https://data.education.gouv.fr/explore/dataset/fr-en-indicateurs-valeur-ajoutee-colleges/",
+    "year": "résultats 2025",
+    "consulted": "2026-12-03",
+    "reliability": "A — officiel"
+  },
+  {
+    "id": "ival",
+    "title": "Indicateurs de valeur ajoutée des lycées GT (IVAL)",
+    "publisher": "DEPP — Ministère de l’Éducation nationale",
+    "url": "https://data.education.gouv.fr/explore/dataset/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/",
+    "year": "résultats 2025",
+    "consulted": "2026-12-03",
+    "reliability": "A — officiel"
+  },
+  {
+    "id": "sceaux-sector",
+    "title": "Carte scolaire 2026-2027 — Sceaux",
+    "publisher": "Ville de Sceaux",
+    "url": "https://www.sceaux.fr/deliberations/carte-scolaire-20262027",
+    "year": "2026-2027",
+    "consulted": "2026-12-03",
+    "reliability": "A — officiel; document non fourni comme polygones SIG"
+  },
+  {
+    "id": "blr-sector",
+    "title": "Carte scolaire 2026 — Bourg-la-Reine",
+    "publisher": "Ville de Bourg-la-Reine",
+    "url": "https://www.espace-citoyens.net/bourg-la-reine/espace-citoyens/App_Ressources/fichiers_mairie/documents/Enfance/planscolaire2026V2.pdf",
+    "year": "2026",
+    "consulted": "2026-12-03",
+    "reliability": "A — officiel; listes de rues, non converties en polygones"
+  },
+  {
+    "id": "antony-guide",
+    "title": "Guide rentrée 2026-2027",
+    "publisher": "Ville d’Antony",
+    "url": "https://www.ville-antony.fr/images/Actualite/2026/SEPTEMBRE/GUIDE-RENTREE-2026-27-A5-web.pdf",
+    "year": "2026-2027",
+    "consulted": "2026-12-03",
+    "reliability": "A — officiel"
+  },
+  {
+    "id": "hds-college",
+    "title": "Carte scolaire des collèges publics (secteurs)",
+    "publisher": "Département des Hauts-de-Seine",
+    "url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-229200506-carte-scolaire-colleges-publics-secteurs/",
+    "year": "publication 2025",
+    "consulted": "2026-12-03",
+    "reliability": "A — officiel; chargement dynamique"
+  },
+  {
+    "id": "ministere-indicators",
+    "title": "Les indicateurs de résultats des collèges et des lycées",
+    "publisher": "Ministère de l’Éducation nationale",
+    "url": "https://www.education.gouv.fr/depp/les-indicateurs-de-resultats-des-colleges-et-des-lycees-377729",
+    "year": "2025",
+    "consulted": "2026-12-03",
+    "reliability": "A — officiel"
+  },
+  {
+    "id": "osm",
+    "title": "OpenStreetMap",
+    "publisher": "Contributeurs OpenStreetMap",
+    "url": "https://www.openstreetmap.org/copyright",
+    "year": "données dynamiques",
+    "consulted": "2026-12-03",
+    "reliability": "B — collaboratif; fond et contrôle visuel"
+  },
+  {
+    "id": "ors",
+    "title": "OpenRouteService — Isochrones et itinéraires foot-walking",
+    "publisher": "HeiGIT",
+    "url": "https://openrouteservice.org/dev/#/api-docs/v2/isochrones/{profile}/post",
+    "year": "API dynamique",
+    "consulted": "2026-12-03",
+    "reliability": "A/B — calcul réseau OSM; dépend de la date du graphe"
+  },
+  {
+    "id": "ban",
+    "title": "Géocodage d’adresses",
+    "publisher": "Géoplateforme / IGN",
+    "url": "https://geoservices.ign.fr/documentation/services/services-geoplateforme/geocodage",
+    "year": "API dynamique",
+    "consulted": "2026-12-03",
+    "reliability": "A — service public de géocodage"
+  },
+  {
+    "id": "notre-dame",
+    "title": "Institut Notre-Dame — site de l’établissement",
+    "publisher": "Institut Notre-Dame de Bourg-la-Reine",
+    "url": "https://www.indblr.fr/",
+    "year": "2026",
+    "consulted": "2026-12-03",
+    "reliability": "B — établissement; admission et tarifs à reconfirmer"
+  },
+  {
+    "id": "sainte-marie",
+    "title": "Institution Sainte-Marie d’Antony — site de l’établissement",
+    "publisher": "Institution Sainte-Marie",
+    "url": "https://www.saintemarieantony.fr/",
+    "year": "2026",
+    "consulted": "2026-12-03",
+    "reliability": "B — établissement; admission et tarifs à reconfirmer"
+  }
+]

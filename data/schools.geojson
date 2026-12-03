@@ -1,0 +1,1239 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.303,
+          48.78345
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "public",
+        "commune": "Sceaux",
+        "address": "1 place des Ailantes",
+        "assessment": "Vigilance objective",
+        "justification": "Débat 2026 sur les fermetures de classes; pas de classement primaire officiel.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "sceaux-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "sceaux-blagis-m",
+        "name": "École maternelle des Blagis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3032,
+          48.7834
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "public",
+        "commune": "Sceaux",
+        "address": "2 place des Ailantes",
+        "assessment": "À évaluer sans palmarès",
+        "justification": "12 classes et UPE2A signalées dans l’analyse antérieure; vérifier effectifs 2027.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "sceaux-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "sceaux-blagis-e",
+        "name": "École élémentaire des Blagis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.29232,
+          48.77722
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "public",
+        "commune": "Sceaux",
+        "address": "7 rue Marguerite-Renaudin",
+        "assessment": "Intéressante à confirmer",
+        "justification": "Groupe central; appréciation pratique, non classement officiel.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "sceaux-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "sceaux-centre-m",
+        "name": "École maternelle du Centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2921434,
+          48.7771469
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "public",
+        "commune": "Sceaux",
+        "address": "6 rue Marguerite-Renaudin",
+        "assessment": "Intéressante à confirmer",
+        "justification": "Groupe central; secteur exact requis.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "sceaux-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "sceaux-centre-e",
+        "name": "École élémentaire du Centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.28302,
+          48.78282
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "public",
+        "commune": "Sceaux",
+        "address": "46 avenue de la Gare",
+        "assessment": "Atout opérationnel",
+        "justification": "Maternelle et élémentaire contiguës; continuité pratique pour deux enfants.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "sceaux-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "sceaux-clos-m",
+        "name": "École maternelle Clos-Saint-Marcel"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.283168,
+          48.782746
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "public",
+        "commune": "Sceaux",
+        "address": "48 avenue de la Gare",
+        "assessment": "Atout opérationnel",
+        "justification": "Même site que la maternelle; affectation à confirmer par le polygone officiel.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "sceaux-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "sceaux-clos-e",
+        "name": "École élémentaire Clos-Saint-Marcel"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.31205,
+          48.7746
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "public",
+        "commune": "Sceaux",
+        "address": "6-8 allée de Trévise",
+        "assessment": "Atout opérationnel",
+        "justification": "Groupe intégré maternelle-élémentaire; appréciation pratique.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "sceaux-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "sceaux-petit-m",
+        "name": "École primaire du Petit-Chambord — maternelle"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.312168,
+          48.774538
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "public",
+        "commune": "Sceaux",
+        "address": "6-8 allée de Trévise",
+        "assessment": "Atout opérationnel",
+        "justification": "Groupe intégré; secteur exact à confirmer.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "sceaux-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "sceaux-petit-e",
+        "name": "École primaire du Petit-Chambord — élémentaire"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3129564,
+          48.7892711
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "public",
+        "commune": "Bourg-la-Reine",
+        "address": "12 rue de la Sarrazine",
+        "assessment": "Atout sectoriel documenté",
+        "justification": "Carte 2026 liste des rues; l’application n’en déduit pas d’affectation sans polygone.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "blr-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "blr-bas-coquarts",
+        "name": "École maternelle des Bas-Coquarts"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3188544,
+          48.7756283
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "public",
+        "commune": "Bourg-la-Reine",
+        "address": "13 rue de la Fontaine-Grelot",
+        "assessment": "À confirmer par numéro",
+        "justification": "Secteur sud; numéros et côtés de rue à vérifier sur la carte officielle.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "blr-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "blr-fontaine",
+        "name": "École maternelle Fontaine-Grelot"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.31903,
+          48.78372
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "public",
+        "commune": "Bourg-la-Reine",
+        "address": "20-22 rue Jean-Roger-Thorelle",
+        "assessment": "Atout opérationnel",
+        "justification": "Même groupe que l’élémentaire; secteur officiel documenté par rues.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "blr-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "blr-faience-m",
+        "name": "École La Faïencerie — maternelle"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.319128,
+          48.783628
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "public",
+        "commune": "Bourg-la-Reine",
+        "address": "20 rue Jean-Roger-Thorelle",
+        "assessment": "Atout opérationnel",
+        "justification": "Même groupe aux deux niveaux; pas de palmarès primaire.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "blr-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "blr-faience-e",
+        "name": "École La Faïencerie — élémentaire"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.311512,
+          48.7848619
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "public",
+        "commune": "Bourg-la-Reine",
+        "address": "38 rue de Fontenay",
+        "assessment": "Atout sectoriel documenté",
+        "justification": "Associée officiellement à plusieurs rues gare/Bas-Coquarts dans la carte 2026.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "blr-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "blr-loti",
+        "name": "École élémentaire Pierre-Loti"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.318555,
+          48.778066
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "public",
+        "commune": "Bourg-la-Reine",
+        "address": "18 boulevard Carnot",
+        "assessment": "Atout résidentiel",
+        "justification": "Secteur documenté par rues; maternelle parfois différente.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "blr-sector"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "blr-republique",
+        "name": "École élémentaire République"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.30443,
+          48.75772
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "public",
+        "commune": "Antony",
+        "address": "22 bis avenue Jeanne-d’Arc",
+        "assessment": "Atout opérationnel",
+        "justification": "Groupe cohérent proche du RER Antony; affectation municipale à confirmer.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "antony-guide"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "antony-velpeau-m",
+        "name": "École maternelle Velpeau"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3045467,
+          48.7576109
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "public",
+        "commune": "Antony",
+        "address": "22 bis avenue Jeanne-d’Arc",
+        "assessment": "Atout opérationnel",
+        "justification": "Même site; pas de classement primaire officiel.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "antony-guide"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "antony-velpeau-e",
+        "name": "École élémentaire Velpeau"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.29968,
+          48.75546
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "public",
+        "commune": "Antony",
+        "address": "3 place Auguste-Mounié",
+        "assessment": "Pratique centre-ville",
+        "justification": "Proximité gare et services; secteur à confirmer.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "antony-guide"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "antony-buisson-m",
+        "name": "École maternelle Ferdinand-Buisson"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.29995,
+          48.75525
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "public",
+        "commune": "Antony",
+        "address": "1 rue Augusta",
+        "assessment": "Pratique centre-ville",
+        "justification": "Évaluation opérationnelle, non classement.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "antony-guide"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "antony-buisson-e",
+        "name": "École élémentaire Ferdinand-Buisson"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.31848,
+          48.76988
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "public",
+        "commune": "Antony",
+        "address": "12 rue Pierre-Kohlmann",
+        "assessment": "Atout de proximité",
+        "justification": "Même groupe que l’élémentaire; près du Parc/Croix-de-Berny.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "antony-guide"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "antony-fontaine-m",
+        "name": "École maternelle La Fontaine"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3186021,
+          48.7697772
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "public",
+        "commune": "Antony",
+        "address": "12 rue Pierre-Kohlmann",
+        "assessment": "Atout de proximité",
+        "justification": "Groupe commun; affectation à confirmer par outil municipal.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "antony-guide"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "antony-fontaine-e",
+        "name": "École élémentaire La Fontaine"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2923,
+          48.7687
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "public",
+        "commune": "Antony",
+        "address": "1 rue d’Artois",
+        "assessment": "À confirmer",
+        "justification": "Coordonnée et secteur à contrôler dans le moteur municipal.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "antony-guide"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "antony-pasquier-m",
+        "name": "École maternelle André-Pasquier"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.29248,
+          48.76862
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "public",
+        "commune": "Antony",
+        "address": "1 rue d’Artois",
+        "assessment": "À confirmer",
+        "justification": "Même site annoncé; pas de résultat primaire comparable.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "antony-guide"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "antony-pasquier-e",
+        "name": "École élémentaire André-Pasquier"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2800915,
+          48.7555712
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "public",
+        "commune": "Antony",
+        "address": "35 rue Camille-Pelletan",
+        "assessment": "À confirmer",
+        "justification": "Page municipale ambiguë relevée dans l’analyse antérieure.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "antony-guide"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "antony-chenier-m",
+        "name": "École maternelle André-Chénier"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2812,
+          48.7553
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "public",
+        "commune": "Antony",
+        "address": "1 rue des Grouettes",
+        "assessment": "À confirmer",
+        "justification": "Adresse et rattachement exacts à revalider.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "antony-guide"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "antony-chenier-e",
+        "name": "École élémentaire André-Chénier"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3025,
+          48.7725
+        ]
+      },
+      "properties": {
+        "level": "college",
+        "sector": "public",
+        "commune": "Sceaux",
+        "address": "3 avenue du Président-Franklin-Roosevelt",
+        "assessment": "Indicateurs officiels 2025",
+        "justification": "Distinguer niveau brut et valeur ajoutée.",
+        "metrics": {
+          "year": 2025,
+          "dnb_success_pct": 95,
+          "written_score_20": 13.6,
+          "value_added_success_points": -3,
+          "value_added_written_points": -0.5,
+          "access_6e_3e_pct": 96,
+          "mentions_pct": null
+        },
+        "source_ids": [
+          "annuaire",
+          "ivac",
+          "ministere-indicators"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "college-lakanal",
+        "name": "Collège Lakanal"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2878,
+          48.7769
+        ]
+      },
+      "properties": {
+        "level": "college",
+        "sector": "public",
+        "commune": "Sceaux",
+        "address": "1 rue Constant-Pilate",
+        "assessment": "Indicateurs officiels 2025",
+        "justification": "Distinguer niveau brut et valeur ajoutée.",
+        "metrics": {
+          "year": 2025,
+          "dnb_success_pct": 92,
+          "written_score_20": 13.2,
+          "value_added_success_points": -5,
+          "value_added_written_points": -0.8,
+          "access_6e_3e_pct": null,
+          "mentions_pct": null
+        },
+        "source_ids": [
+          "annuaire",
+          "ivac",
+          "ministere-indicators"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "college-marie-curie",
+        "name": "Collège Marie-Curie"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3121,
+          48.7847
+        ]
+      },
+      "properties": {
+        "level": "college",
+        "sector": "public",
+        "commune": "Bourg-la-Reine",
+        "address": "34 rue de Fontenay",
+        "assessment": "Indicateurs officiels 2025",
+        "justification": "Distinguer niveau brut et valeur ajoutée.",
+        "metrics": {
+          "year": 2025,
+          "dnb_success_pct": 94,
+          "written_score_20": 12.6,
+          "value_added_success_points": 0,
+          "value_added_written_points": -0.2,
+          "access_6e_3e_pct": 96,
+          "mentions_pct": null
+        },
+        "source_ids": [
+          "annuaire",
+          "ivac",
+          "ministere-indicators"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "college-galois",
+        "name": "Collège Évariste-Galois"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.31875,
+          48.76995
+        ]
+      },
+      "properties": {
+        "level": "college",
+        "sector": "public",
+        "commune": "Antony",
+        "address": "16 rue Pierre-Kohlmann",
+        "assessment": "Indicateurs officiels 2025",
+        "justification": "Distinguer niveau brut et valeur ajoutée.",
+        "metrics": {
+          "year": 2025,
+          "dnb_success_pct": 91,
+          "written_score_20": 13.3,
+          "value_added_success_points": -4,
+          "value_added_written_points": 0.3,
+          "access_6e_3e_pct": 93,
+          "mentions_pct": null
+        },
+        "source_ids": [
+          "annuaire",
+          "ivac",
+          "ministere-indicators"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "college-la-fontaine",
+        "name": "Collège La Fontaine"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.296786,
+          48.756288
+        ]
+      },
+      "properties": {
+        "level": "college",
+        "sector": "public",
+        "commune": "Antony",
+        "address": "22 avenue Léon-Blum",
+        "assessment": "Indicateurs officiels 2025",
+        "justification": "Distinguer niveau brut et valeur ajoutée.",
+        "metrics": {
+          "year": 2025,
+          "dnb_success_pct": 96,
+          "written_score_20": 13.1,
+          "value_added_success_points": -1,
+          "value_added_written_points": -0.2,
+          "access_6e_3e_pct": 89,
+          "mentions_pct": null
+        },
+        "source_ids": [
+          "annuaire",
+          "ivac",
+          "ministere-indicators"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "college-furet",
+        "name": "Collège François-Furet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3025,
+          48.7725
+        ]
+      },
+      "properties": {
+        "level": "lycee",
+        "sector": "public",
+        "commune": "Sceaux",
+        "address": "3 avenue du Président-Franklin-Roosevelt",
+        "assessment": "Indicateurs officiels 2025",
+        "justification": "Affectation via Affelnet; proximité non garante.",
+        "metrics": {
+          "year": 2025,
+          "bac_success_pct": 98,
+          "access_2de_bac_pct": 91,
+          "value_added_access_points": 3,
+          "mentions_pct": 83,
+          "value_added_mentions_points": 3
+        },
+        "source_ids": [
+          "annuaire",
+          "ival",
+          "ministere-indicators"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "lycee-lakanal",
+        "name": "Lycée Lakanal"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2878,
+          48.7769
+        ]
+      },
+      "properties": {
+        "level": "lycee",
+        "sector": "public",
+        "commune": "Sceaux",
+        "address": "1 rue Constant-Pilate",
+        "assessment": "Indicateurs officiels 2025",
+        "justification": "Affectation via Affelnet; proximité non garante.",
+        "metrics": {
+          "year": 2025,
+          "bac_success_pct": 99,
+          "access_2de_bac_pct": 94,
+          "value_added_access_points": 5,
+          "mentions_pct": 84,
+          "value_added_mentions_points": 1
+        },
+        "source_ids": [
+          "annuaire",
+          "ival",
+          "ministere-indicators"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "lycee-marie-curie",
+        "name": "Lycée Marie-Curie"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3148,
+          48.7427
+        ]
+      },
+      "properties": {
+        "level": "lycee",
+        "sector": "public",
+        "commune": "Antony",
+        "address": "1 avenue Lavoisier",
+        "assessment": "Indicateurs officiels 2025",
+        "justification": "Affectation via Affelnet; proximité non garante.",
+        "metrics": {
+          "year": 2025,
+          "bac_success_pct": 97,
+          "access_2de_bac_pct": 91,
+          "value_added_access_points": 4,
+          "mentions_pct": 67,
+          "value_added_mentions_points": -3
+        },
+        "source_ids": [
+          "annuaire",
+          "ival",
+          "ministere-indicators"
+        ],
+        "status": null,
+        "admission": null,
+        "fees": null,
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "lycee-descartes",
+        "name": "Lycée Descartes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3173,
+          48.7815
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "private",
+        "commune": "Bourg-la-Reine",
+        "address": "65 avenue du Général-Leclerc",
+        "assessment": "Option privée",
+        "justification": "Proximité sans garantie d’admission; indicateurs selon niveau à vérifier.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "notre-dame"
+        ],
+        "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
+        "admission": "Sur dossier et calendrier de l’établissement; aucune priorité de secteur.",
+        "fees": "Non intégré : barème 2027-2028 non vérifié.",
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "prive-notre-dame-maternelle",
+        "name": "Institut Notre-Dame — maternelle"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3173,
+          48.78158
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "private",
+        "commune": "Bourg-la-Reine",
+        "address": "65 avenue du Général-Leclerc",
+        "assessment": "Option privée",
+        "justification": "Proximité sans garantie d’admission; indicateurs selon niveau à vérifier.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "notre-dame"
+        ],
+        "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
+        "admission": "Sur dossier et calendrier de l’établissement; aucune priorité de secteur.",
+        "fees": "Non intégré : barème 2027-2028 non vérifié.",
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "prive-notre-dame-elementaire",
+        "name": "Institut Notre-Dame — elementaire"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3173,
+          48.78166
+        ]
+      },
+      "properties": {
+        "level": "college",
+        "sector": "private",
+        "commune": "Bourg-la-Reine",
+        "address": "65 avenue du Général-Leclerc",
+        "assessment": "Option privée",
+        "justification": "Proximité sans garantie d’admission; indicateurs selon niveau à vérifier.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "notre-dame"
+        ],
+        "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
+        "admission": "Sur dossier et calendrier de l’établissement; aucune priorité de secteur.",
+        "fees": "Non intégré : barème 2027-2028 non vérifié.",
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "prive-notre-dame-college",
+        "name": "Institut Notre-Dame — college"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3173,
+          48.78174
+        ]
+      },
+      "properties": {
+        "level": "lycee",
+        "sector": "private",
+        "commune": "Bourg-la-Reine",
+        "address": "65 avenue du Général-Leclerc",
+        "assessment": "Option privée",
+        "justification": "Proximité sans garantie d’admission; indicateurs selon niveau à vérifier.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "notre-dame"
+        ],
+        "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
+        "admission": "Sur dossier et calendrier de l’établissement; aucune priorité de secteur.",
+        "fees": "Non intégré : barème 2027-2028 non vérifié.",
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "prive-notre-dame-lycee",
+        "name": "Institut Notre-Dame — lycee"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2957,
+          48.7536
+        ]
+      },
+      "properties": {
+        "level": "maternelle",
+        "sector": "private",
+        "commune": "Antony",
+        "address": "2 rue de l’Abbaye",
+        "assessment": "Option privée",
+        "justification": "Établissement proche; admission non garantie.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "sainte-marie"
+        ],
+        "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
+        "admission": "Sur dossier selon le calendrier publié par l’établissement.",
+        "fees": "Non intégré : tarif 2027-2028 non vérifié.",
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "prive-sainte-marie-maternelle",
+        "name": "Institution Sainte-Marie — maternelle"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2957,
+          48.753679999999996
+        ]
+      },
+      "properties": {
+        "level": "elementaire",
+        "sector": "private",
+        "commune": "Antony",
+        "address": "2 rue de l’Abbaye",
+        "assessment": "Option privée",
+        "justification": "Établissement proche; admission non garantie.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "sainte-marie"
+        ],
+        "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
+        "admission": "Sur dossier selon le calendrier publié par l’établissement.",
+        "fees": "Non intégré : tarif 2027-2028 non vérifié.",
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "prive-sainte-marie-elementaire",
+        "name": "Institution Sainte-Marie — elementaire"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2957,
+          48.75376
+        ]
+      },
+      "properties": {
+        "level": "college",
+        "sector": "private",
+        "commune": "Antony",
+        "address": "2 rue de l’Abbaye",
+        "assessment": "Option privée",
+        "justification": "Établissement proche; admission non garantie.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "sainte-marie"
+        ],
+        "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
+        "admission": "Sur dossier selon le calendrier publié par l’établissement.",
+        "fees": "Non intégré : tarif 2027-2028 non vérifié.",
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "prive-sainte-marie-college",
+        "name": "Institution Sainte-Marie — college"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2957,
+          48.75384
+        ]
+      },
+      "properties": {
+        "level": "lycee",
+        "sector": "private",
+        "commune": "Antony",
+        "address": "2 rue de l’Abbaye",
+        "assessment": "Option privée",
+        "justification": "Établissement proche; admission non garantie.",
+        "metrics": {},
+        "source_ids": [
+          "annuaire",
+          "sainte-marie"
+        ],
+        "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
+        "admission": "Sur dossier selon le calendrier publié par l’établissement.",
+        "fees": "Non intégré : tarif 2027-2028 non vérifié.",
+        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "id": "prive-sainte-marie-lycee",
+        "name": "Institution Sainte-Marie — lycee"
+      }
+    }
+  ],
+  "metadata": {
+    "updated": "2026-12-03",
+    "primary_assessment": "Appréciations opérationnelles issues de l’étude antérieure; aucun classement officiel des écoles primaires.",
+    "coordinate_note": "Coordonnées géocodées à partir des adresses et contrôlées à l’échelle du quartier; signaler toute erreur de portail."
+  }
+}

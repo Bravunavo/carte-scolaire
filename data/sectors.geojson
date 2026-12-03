@@ -1,0 +1,16 @@
+{
+  "type": "FeatureCollection",
+  "features": [],
+  "metadata": {
+    "updated": "2026-12-03",
+    "status": "Aucun polygone primaire officiel fiable n’a pu être empaqueté. Les PDF/listes de rues sont référencés, mais aucune limite approximative n’est créée.",
+    "expected_properties": [
+      "level",
+      "school_name",
+      "school_id",
+      "school_year",
+      "source_url",
+      "reliability"
+    ]
+  }
+}

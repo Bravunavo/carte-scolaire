@@ -1,0 +1,17 @@
+[
+  {
+    "label": "Sceaux — centre",
+    "query": "6 rue Marguerite Renaudin 92330 Sceaux",
+    "expected": "Géocodage dans Sceaux; affectations primaires à confirmer tant qu’aucun polygone officiel n’est chargé."
+  },
+  {
+    "label": "Bourg-la-Reine — gare",
+    "query": "Place de la Gare 92340 Bourg-la-Reine",
+    "expected": "Gare Bourg-la-Reine proche; affectations calculées uniquement si polygones officiels chargés."
+  },
+  {
+    "label": "Antony — Velpeau",
+    "query": "22 bis avenue Jeanne d'Arc 92160 Antony",
+    "expected": "Gare Antony proche; établissements privés proches affichés par distance, sans garantie d’admission."
+  }
+]

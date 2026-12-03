@@ -1,0 +1,123 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2819,
+          48.7802
+        ]
+      },
+      "properties": {
+        "line": "RER B",
+        "entrance": "Accès principal — position OSM à contrôler",
+        "source_ids": [
+          "osm"
+        ],
+        "id": "rer-robinson",
+        "name": "Robinson"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2975,
+          48.7816
+        ]
+      },
+      "properties": {
+        "line": "RER B",
+        "entrance": "Accès principal — position OSM à contrôler",
+        "source_ids": [
+          "osm"
+        ],
+        "id": "rer-sceaux",
+        "name": "Sceaux"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3124,
+          48.7801
+        ]
+      },
+      "properties": {
+        "line": "RER B",
+        "entrance": "Accès principal place de la Gare — position OSM à contrôler",
+        "source_ids": [
+          "osm"
+        ],
+        "id": "rer-bourg-la-reine",
+        "name": "Bourg-la-Reine"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.31,
+          48.7706
+        ]
+      },
+      "properties": {
+        "line": "RER B",
+        "entrance": "Accès principal — position OSM à contrôler",
+        "source_ids": [
+          "osm"
+        ],
+        "id": "rer-parc-de-sceaux",
+        "name": "Parc de Sceaux"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3046,
+          48.7622
+        ]
+      },
+      "properties": {
+        "line": "RER B",
+        "entrance": "Accès principal — position OSM à contrôler",
+        "source_ids": [
+          "osm"
+        ],
+        "id": "rer-croix-de-berny",
+        "name": "La Croix de Berny"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3005,
+          48.7547
+        ]
+      },
+      "properties": {
+        "line": "RER B",
+        "entrance": "Accès principal — position OSM à contrôler",
+        "source_ids": [
+          "osm"
+        ],
+        "id": "rer-antony",
+        "name": "Antony"
+      }
+    }
+  ],
+  "metadata": {
+    "coordinate_source": "OSM/contrôle visuel à confirmer à l’accès exact",
+    "updated": "2026-12-03"
+  }
+}
