@@ -25,7 +25,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "sceaux-blagis-m",
         "name": "École maternelle des Blagis"
       }
@@ -54,7 +54,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "sceaux-blagis-e",
         "name": "École élémentaire des Blagis"
       }
@@ -83,7 +83,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "sceaux-centre-m",
         "name": "École maternelle du Centre"
       }
@@ -112,7 +112,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "sceaux-centre-e",
         "name": "École élémentaire du Centre"
       }
@@ -141,9 +141,9 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "sceaux-clos-m",
-        "name": "École maternelle Clos-Saint-Marcel"
+        "name": "École maternelle des Clos-Saint-Marcel"
       }
     },
     {
@@ -170,9 +170,9 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "sceaux-clos-e",
-        "name": "École élémentaire Clos-Saint-Marcel"
+        "name": "École élémentaire des Clos-Saint-Marcel"
       }
     },
     {
@@ -199,7 +199,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "sceaux-petit-m",
         "name": "École primaire du Petit-Chambord — maternelle"
       }
@@ -228,7 +228,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "sceaux-petit-e",
         "name": "École primaire du Petit-Chambord — élémentaire"
       }
@@ -257,7 +257,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "blr-bas-coquarts",
         "name": "École maternelle des Bas-Coquarts"
       }
@@ -286,7 +286,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "blr-fontaine",
         "name": "École maternelle Fontaine-Grelot"
       }
@@ -315,9 +315,9 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "blr-faience-m",
-        "name": "École La Faïencerie — maternelle"
+        "name": "Groupe scolaire Étienne-Thieulin – La Faïencerie — maternelle"
       }
     },
     {
@@ -344,9 +344,9 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "blr-faience-e",
-        "name": "École La Faïencerie — élémentaire"
+        "name": "Groupe scolaire Étienne-Thieulin – La Faïencerie — élémentaire"
       }
     },
     {
@@ -373,7 +373,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "blr-loti",
         "name": "École élémentaire Pierre-Loti"
       }
@@ -402,7 +402,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "blr-republique",
         "name": "École élémentaire République"
       }
@@ -412,8 +412,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.30443,
-          48.75772
+          2.304705,
+          48.75751
         ]
       },
       "properties": {
@@ -431,7 +431,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigéee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique. Décalage d'affichage < 6 m appliqué pour séparer les niveaux d'un même campus.",
         "id": "antony-velpeau-m",
         "name": "École maternelle Velpeau"
       }
@@ -441,8 +441,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.3045467,
-          48.7576109
+          2.304785,
+          48.75755
         ]
       },
       "properties": {
@@ -460,7 +460,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigéee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique. Décalage d'affichage < 6 m appliqué pour séparer les niveaux d'un même campus.",
         "id": "antony-velpeau-e",
         "name": "École élémentaire Velpeau"
       }
@@ -470,8 +470,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.29968,
-          48.75546
+          2.300227,
+          48.754604
         ]
       },
       "properties": {
@@ -489,7 +489,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigéee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "antony-buisson-m",
         "name": "École maternelle Ferdinand-Buisson"
       }
@@ -499,8 +499,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.29995,
-          48.75525
+          2.301233,
+          48.756042
         ]
       },
       "properties": {
@@ -518,7 +518,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigéee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "antony-buisson-e",
         "name": "École élémentaire Ferdinand-Buisson"
       }
@@ -528,8 +528,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.31848,
-          48.76988
+          2.31886,
+          48.769832
         ]
       },
       "properties": {
@@ -547,7 +547,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigéee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique. Décalage d'affichage < 6 m appliqué pour séparer les niveaux d'un même campus.",
         "id": "antony-fontaine-m",
         "name": "École maternelle La Fontaine"
       }
@@ -557,8 +557,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.3186021,
-          48.7697772
+          2.31894,
+          48.769872
         ]
       },
       "properties": {
@@ -576,7 +576,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigéee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique. Décalage d'affichage < 6 m appliqué pour séparer les niveaux d'un même campus.",
         "id": "antony-fontaine-e",
         "name": "École élémentaire La Fontaine"
       }
@@ -586,8 +586,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.2923,
-          48.7687
+          2.3066454,
+          48.7641945
         ]
       },
       "properties": {
@@ -605,7 +605,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigée lors de l'étape précédente; contrôle conservé au 2026-12-03.",
         "id": "antony-pasquier-m",
         "name": "École maternelle André-Pasquier"
       }
@@ -615,8 +615,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.29248,
-          48.76862
+          2.3066454,
+          48.7641945
         ]
       },
       "properties": {
@@ -634,7 +634,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigée lors de l'étape précédente; contrôle conservé au 2026-12-03.",
         "id": "antony-pasquier-e",
         "name": "École élémentaire André-Pasquier"
       }
@@ -644,8 +644,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.2800915,
-          48.7555712
+          2.28009,
+          48.755603
         ]
       },
       "properties": {
@@ -663,7 +663,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique. Décalage d'affichage < 6 m appliqué pour séparer les niveaux d'un même campus.",
         "id": "antony-chenier-m",
         "name": "École maternelle André-Chénier"
       }
@@ -673,15 +673,15 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.2812,
-          48.7553
+          2.28017,
+          48.755643
         ]
       },
       "properties": {
         "level": "elementaire",
         "sector": "public",
         "commune": "Antony",
-        "address": "1 rue des Grouettes",
+        "address": "35 rue Camille-Pelletan",
         "assessment": "À confirmer",
         "justification": "Adresse et rattachement exacts à revalider.",
         "metrics": {},
@@ -692,7 +692,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigéee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique. Décalage d'affichage < 6 m appliqué pour séparer les niveaux d'un même campus.",
         "id": "antony-chenier-e",
         "name": "École élémentaire André-Chénier"
       }
@@ -702,8 +702,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.3025,
-          48.7725
+          2.305701,
+          48.776443
         ]
       },
       "properties": {
@@ -730,7 +730,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigée lors de l'étape précédente; contrôle conservé au 2026-12-03.",
         "id": "college-lakanal",
         "name": "Collège Lakanal"
       }
@@ -768,7 +768,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "college-marie-curie",
         "name": "Collège Marie-Curie"
       }
@@ -806,7 +806,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "college-galois",
         "name": "Collège Évariste-Galois"
       }
@@ -816,8 +816,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.31875,
-          48.76995
+          2.317705,
+          48.769917
         ]
       },
       "properties": {
@@ -844,7 +844,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigéee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "college-la-fontaine",
         "name": "Collège La Fontaine"
       }
@@ -882,7 +882,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "college-furet",
         "name": "Collège François-Furet"
       }
@@ -892,8 +892,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.3025,
-          48.7725
+          2.305701,
+          48.776443
         ]
       },
       "properties": {
@@ -919,7 +919,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigée lors de l'étape précédente; contrôle conservé au 2026-12-03.",
         "id": "lycee-lakanal",
         "name": "Lycée Lakanal"
       }
@@ -956,7 +956,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "lycee-marie-curie",
         "name": "Lycée Marie-Curie"
       }
@@ -966,8 +966,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.3148,
-          48.7427
+          2.313822,
+          48.748344
         ]
       },
       "properties": {
@@ -993,7 +993,7 @@
         "status": null,
         "admission": null,
         "fees": null,
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigéee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "lycee-descartes",
         "name": "Lycée Descartes"
       }
@@ -1022,7 +1022,7 @@
         "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
         "admission": "Sur dossier et calendrier de l’établissement; aucune priorité de secteur.",
         "fees": "Non intégré : barème 2027-2028 non vérifié.",
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "prive-notre-dame-maternelle",
         "name": "Institut Notre-Dame — maternelle"
       }
@@ -1051,9 +1051,9 @@
         "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
         "admission": "Sur dossier et calendrier de l’établissement; aucune priorité de secteur.",
         "fees": "Non intégré : barème 2027-2028 non vérifié.",
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "prive-notre-dame-elementaire",
-        "name": "Institut Notre-Dame — elementaire"
+        "name": "Institut Notre-Dame — élémentaire"
       }
     },
     {
@@ -1080,9 +1080,9 @@
         "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
         "admission": "Sur dossier et calendrier de l’établissement; aucune priorité de secteur.",
         "fees": "Non intégré : barème 2027-2028 non vérifié.",
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "prive-notre-dame-college",
-        "name": "Institut Notre-Dame — college"
+        "name": "Institut Notre-Dame — collège"
       }
     },
     {
@@ -1109,9 +1109,9 @@
         "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
         "admission": "Sur dossier et calendrier de l’établissement; aucune priorité de secteur.",
         "fees": "Non intégré : barème 2027-2028 non vérifié.",
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position confirméee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique.",
         "id": "prive-notre-dame-lycee",
-        "name": "Institut Notre-Dame — lycee"
+        "name": "Institut Notre-Dame — lycée"
       }
     },
     {
@@ -1119,8 +1119,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.2957,
-          48.7536
+          2.300037,
+          48.753586
         ]
       },
       "properties": {
@@ -1138,7 +1138,7 @@
         "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
         "admission": "Sur dossier selon le calendrier publié par l’établissement.",
         "fees": "Non intégré : tarif 2027-2028 non vérifié.",
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigéee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique. Décalage d'affichage < 6 m appliqué pour séparer les niveaux d'un même campus.",
         "id": "prive-sainte-marie-maternelle",
         "name": "Institution Sainte-Marie — maternelle"
       }
@@ -1148,8 +1148,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.2957,
-          48.753679999999996
+          2.300117,
+          48.753586
         ]
       },
       "properties": {
@@ -1167,9 +1167,9 @@
         "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
         "admission": "Sur dossier selon le calendrier publié par l’établissement.",
         "fees": "Non intégré : tarif 2027-2028 non vérifié.",
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigéee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique. Décalage d'affichage < 6 m appliqué pour séparer les niveaux d'un même campus.",
         "id": "prive-sainte-marie-elementaire",
-        "name": "Institution Sainte-Marie — elementaire"
+        "name": "Institution Sainte-Marie — élémentaire"
       }
     },
     {
@@ -1177,8 +1177,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.2957,
-          48.75376
+          2.300037,
+          48.753646
         ]
       },
       "properties": {
@@ -1196,9 +1196,9 @@
         "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
         "admission": "Sur dossier selon le calendrier publié par l’établissement.",
         "fees": "Non intégré : tarif 2027-2028 non vérifié.",
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigéee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique. Décalage d'affichage < 6 m appliqué pour séparer les niveaux d'un même campus.",
         "id": "prive-sainte-marie-college",
-        "name": "Institution Sainte-Marie — college"
+        "name": "Institution Sainte-Marie — collège"
       }
     },
     {
@@ -1206,8 +1206,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          2.2957,
-          48.75384
+          2.300117,
+          48.753646
         ]
       },
       "properties": {
@@ -1225,15 +1225,23 @@
         "status": "Privé catholique sous contrat — à reconfirmer pour chaque unité UAI",
         "admission": "Sur dossier selon le calendrier publié par l’établissement.",
         "fees": "Non intégré : tarif 2027-2028 non vérifié.",
-        "coord_note": "Adresse géocodée; contrôler sur le fond OSM",
+        "coord_note": "Position corrigéee le 2026-12-03; sources: annuaire officiel/local et contrôle cartographique. Décalage d'affichage < 6 m appliqué pour séparer les niveaux d'un même campus.",
         "id": "prive-sainte-marie-lycee",
-        "name": "Institution Sainte-Marie — lycee"
+        "name": "Institution Sainte-Marie — lycée"
       }
     }
   ],
   "metadata": {
     "updated": "2026-12-03",
     "primary_assessment": "Appréciations opérationnelles issues de l’étude antérieure; aucun classement officiel des écoles primaires.",
-    "coordinate_note": "Coordonnées géocodées à partir des adresses et contrôlées à l’échelle du quartier; signaler toute erreur de portail."
+    "coordinate_note": "Coordonnées géocodées à partir des adresses et contrôlées à l’échelle du quartier; signaler toute erreur de portail.",
+    "coordinate_audit": {
+      "date": "2026-12-03",
+      "scope": "36 établissements, hors quatre points Lakanal et André-Pasquier déjà corrigés",
+      "confirmed": 23,
+      "corrected": 13,
+      "to_verify": 0,
+      "method": "Nom/adresse: annuaires municipaux, académie/Onisep et annuaire national; position: cartes municipales, géocodage d’adresse et contrôle cartographique. Aucun secteur ni indicateur scolaire modifié."
+    }
   }
 }
