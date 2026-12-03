@@ -1,0 +1,78 @@
+name: Générer les isochrones piétons V3 — extrait local
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: isochrones-v3-local
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements-v3.txt
+
+      - name: Vérifier l'extrait local
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s osm/sud92-rer-b.osm.pbf || {
+            echo "ERREUR: osm/sud92-rer-b.osm.pbf est absent. Importez l'extrait local fourni dans le dossier osm/." >&2
+            exit 2
+          }
+          bytes=$(stat -c %s osm/sud92-rer-b.osm.pbf)
+          test "$bytes" -ge 100000 || { echo "ERREUR: PBF anormalement petit ($bytes octets)." >&2; exit 2; }
+          test "$bytes" -lt 100000000 || { echo "ERREUR: PBF > 100 Mo, impossible à stocker directement sur GitHub." >&2; exit 2; }
+          echo "Extrait local: $bytes octets"
+          if [ -f osm/sud92-rer-b.osm.pbf.sha256 ]; then sha256sum -c osm/sud92-rer-b.osm.pbf.sha256; fi
+
+      - name: Installer les dépendances
+        run: python -m pip install --disable-pip-version-check -r tools/requirements-v3.txt
+
+      - name: Générer les isochrones réels
+        run: >-
+          python tools/generate_isochrones_v3.py
+          --pbf osm/sud92-rer-b.osm.pbf
+          --stations data/stations-rer-b-v3.geojson
+          --output data/isochrones-pietons.geojson
+          --report data/isochrones-generation-report-v3.json
+
+      - name: Valider les 12 géométries
+        run: python tools/validate_isochrones_v3.py data/isochrones-pietons.geojson
+
+      - name: Publier les résultats dans le dépôt
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/isochrones-pietons.geojson data/isochrones-generation-report-v3.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement à publier."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Mise à jour des isochrones piétons V3 (extrait local)"
+          git push
+
+      - name: Conserver le résultat comme artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: isochrones-pietons-v3
+          path: |
+            data/isochrones-pietons.geojson
+            data/isochrones-generation-report-v3.json
+          if-no-files-found: error
+          retention-days: 30

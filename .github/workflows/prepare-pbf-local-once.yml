@@ -1,0 +1,87 @@
+name: Préparer une fois l'extrait OSM local V3
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prepare-pbf-local-v3
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Ne rien refaire si l'extrait existe déjà
+        id: existing
+        shell: bash
+        run: |
+          if [ -s osm/sud92-rer-b.osm.pbf ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "L'extrait local existe déjà; aucune donnée régionale ne sera téléchargée."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Installer osmium-tool
+        if: steps.existing.outputs.skip != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends osmium-tool
+
+      - name: Télécharger une source OSM (préparation unique)
+        if: steps.existing.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/osm-source"
+          dst="$RUNNER_TEMP/osm-source/source.osm.pbf"
+          urls=(
+            "https://download.bbbike.org/osm/bbbike/Paris/Paris.osm.pbf"
+            "https://download.geofabrik.de/europe/france/ile-de-france-latest.osm.pbf"
+            "https://download.openstreetmap.fr/extracts/europe/france/ile_de_france.osm.pbf"
+          )
+          ok=false
+          for url in "${urls[@]}"; do
+            echo "Essai: $url"
+            rm -f "$dst"
+            if curl -4 -fL --retry 5 --retry-delay 10 --retry-all-errors \
+              --connect-timeout 30 --max-time 1800 "$url" -o "$dst"; then
+              if [ "$(stat -c %s "$dst")" -gt 1000000 ]; then ok=true; break; fi
+            fi
+          done
+          $ok || { echo "Aucune source n'a répondu. Relancez ce workflow plus tard; aucun fichier existant n'a été modifié." >&2; exit 3; }
+          osmium fileinfo "$dst"
+
+      - name: Découper Sceaux, Bourg-la-Reine et le nord d'Antony
+        if: steps.existing.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p osm
+          osmium extract --strategy=complete_ways \
+            --bbox 2.245,48.735,2.340,48.805 \
+            "$RUNNER_TEMP/osm-source/source.osm.pbf" \
+            --overwrite -o osm/sud92-rer-b.osm.pbf
+          bytes=$(stat -c %s osm/sud92-rer-b.osm.pbf)
+          test "$bytes" -ge 100000 || { echo "Extrait anormalement petit: $bytes octets" >&2; exit 4; }
+          test "$bytes" -lt 100000000 || { echo "Extrait trop gros pour GitHub: $bytes octets" >&2; exit 4; }
+          osmium fileinfo -e osm/sud92-rer-b.osm.pbf
+          sha256sum osm/sud92-rer-b.osm.pbf > osm/sud92-rer-b.osm.pbf.sha256
+
+      - name: Enregistrer l'extrait local dans le dépôt
+        if: steps.existing.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add osm/sud92-rer-b.osm.pbf osm/sud92-rer-b.osm.pbf.sha256
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Ajout de l'extrait OSM local Sud 92"
+          git push
