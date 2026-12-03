@@ -117,9 +117,57 @@ async function buildIsochrones(){
   if(merged.features.length){localStorage.setItem('schoolMapIsochrones',JSON.stringify(merged));status.textContent=`${ok}/${state.stations.features.length} gares calculées sur le réseau piéton ORS.`;setLayerChecked('iso10',true);setLayerChecked('iso15',true);}
   btn.disabled=false;
 }
-function isoRange(f){const v=Number(f.properties.value||f.properties.range||0);return v<=600?10:15;}
+function isoRange(f) {
+  const p = f.properties || {};
+
+  if (p.band === '0-10') return 10;
+  if (p.band === '10-15') return 15;
+
+  const seconds = Number(
+    p.max_seconds ?? p.value ?? p.range
+  );
+
+  if (seconds === 600) return 10;
+  if (seconds === 900) return 15;
+
+  return null;
+}
 function drawIsoFeature(f){const range=isoRange(f),key=range===10?'iso10':'iso15',style=range===10?{color:'#2f8f5b',fillColor:'#43a047',weight:1.5,fillOpacity:.23}:{color:'#c89813',fillColor:'#e0b321',weight:1.3,fillOpacity:.19};L.geoJSON(f,{style,onEachFeature:(x,l)=>l.bindPopup(`<strong>${esc(f.properties.station_name)}</strong><br>Isochrone ${range} min — ORS foot-walking`)}).addTo(state.layerGroups[key]);state.isochrones[range].push(f);}
-function clearIsochrones(){['iso10','iso15'].forEach(k=>state.layerGroups[k].clearLayers());state.isochrones={10:[],15:[]};}
+async function loadLocalIsochrones() {
+  try {
+    const response = await fetch(
+      'data/isochrones-pietons.geojson',
+      { cache: 'no-cache' }
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const geojson = await response.json();
+
+    if (!Array.isArray(geojson.features)) {
+      throw new Error('Format GeoJSON invalide');
+    }
+
+    let loaded = 0;
+
+    for (const feature of geojson.features) {
+      const range = isoRange(feature);
+
+      if (range !== 10 && range !== 15) continue;
+
+      drawIsoFeature(feature);
+      loaded++;
+    }
+
+    console.log(`${loaded} isochrones V3 chargés`);
+
+  } catch (error) {
+    console.error('Erreur chargement isochrones V3 :', error);
+  }
+}
+function clearIsochrones(){['iso10','iso15'].forEach(k=>state.layerGroups[k].clearLayers());state.isochrones={10:[],15:[]};}loadLocalIsochrones();
 function restoreIsochrones(){try{const saved=JSON.parse(localStorage.getItem('schoolMapIsochrones'));if(saved?.features?.length){saved.features.forEach(drawIsoFeature);document.getElementById('isoStatus').textContent=`Isochrones ORS restaurés (${saved.metadata?.generated||'date inconnue'}).`;}}catch(e){console.warn(e);}}
 function downloadIsochrones(){const features=[...state.isochrones[10],...state.isochrones[15]];if(!features.length){document.getElementById('isoStatus').textContent='Aucun isochrone à exporter.';return;}downloadJSON({type:'FeatureCollection',features},'isochrones-rer-b-ors.geojson');}
 function setLayerChecked(key,on){const c=document.querySelector(`[data-layer="${key}"]`);if(c){c.checked=on;on?state.layerGroups[key].addTo(state.map):state.map.removeLayer(state.layerGroups[key]);}}
