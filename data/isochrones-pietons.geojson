@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "name": "Isochrones piétons pré-calculés — à générer",
+  "metadata": {
+    "status": "NOT_GENERATED",
+    "message": "Ce fichier de sécurité est volontairement vide. Le workflow GitHub Actions le remplace par 18 géométries issues du réseau piéton réel (3 par gare). Aucun cercle à vol d'oiseau n'est fourni.",
+    "expected_station_count": 6,
+    "expected_feature_count": 18
+  },
+  "features": []
+}

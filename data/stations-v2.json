@@ -1,0 +1,17 @@
+{
+  "type": "FeatureCollection",
+  "name": "Six gares RER B — points de recherche des accès",
+  "metadata": {
+    "purpose": "Centres de recherche uniquement; le générateur recherche ensuite les accès piétons OSM autour de chaque gare.",
+    "coordinate_sources": "Pages descriptives des gares; coordonnées à revalider sur le terrain et dans OSM avant une décision immobilière.",
+    "generated_for": "carte-scolaire-sud92-v2"
+  },
+  "features": [
+    {"type":"Feature","properties":{"station_id":"robinson","station_name":"Robinson","search_radius_m":450},"geometry":{"type":"Point","coordinates":[2.281111,48.780278]}},
+    {"type":"Feature","properties":{"station_id":"sceaux","station_name":"Sceaux","search_radius_m":400},"geometry":{"type":"Point","coordinates":[2.297143,48.781471]}},
+    {"type":"Feature","properties":{"station_id":"bourg-la-reine","station_name":"Bourg-la-Reine","search_radius_m":450},"geometry":{"type":"Point","coordinates":[2.312222,48.780278]}},
+    {"type":"Feature","properties":{"station_id":"parc-de-sceaux","station_name":"Parc de Sceaux","search_radius_m":400},"geometry":{"type":"Point","coordinates":[2.310278,48.770833]}},
+    {"type":"Feature","properties":{"station_id":"la-croix-de-berny","station_name":"La Croix de Berny","search_radius_m":450},"geometry":{"type":"Point","coordinates":[2.304722,48.762500]}},
+    {"type":"Feature","properties":{"station_id":"antony","station_name":"Antony","search_radius_m":450},"geometry":{"type":"Point","coordinates":[2.300717,48.754378]}}
+  ]
+}
