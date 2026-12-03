@@ -1,357 +1,332 @@
 #!/usr/bin/env python3
-"""Generate static walking isochrones from a local OpenStreetMap extract.
+"""Generate 10/15-minute pedestrian isochrones from a LOCAL OSM PBF.
 
-No Overpass or routing web service is used. The input is a previously downloaded
-.osm.pbf (preferred) or .osm/.xml file. The result is a same-origin GeoJSON file
-for GitHub Pages.
+No network request is made. The school application and its datasets are not read
+or changed; only the requested output GeoJSON and generation report are written.
 """
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import heapq
 import json
 import math
-import sys
-import xml.etree.ElementTree as ET
-from collections import defaultdict, deque
-from dataclasses import dataclass
-from datetime import datetime, timezone
+import os
+import tempfile
+from collections import defaultdict
 from pathlib import Path
-from typing import Dict, Iterable, List, Mapping, Sequence, Tuple
+from typing import Iterable
 
-import networkx as nx
-from pyproj import Transformer
-from scipy.spatial import cKDTree
-from shapely.geometry import LineString, MultiPoint, Point, mapping, shape
+import osmium
+from scipy.spatial import Delaunay, cKDTree
+from shapely.geometry import MultiPoint, Point, Polygon, mapping
 from shapely.ops import transform, unary_union
 from shapely.validation import make_valid
 
-WALKABLE_HIGHWAYS = {
-    "footway", "pedestrian", "path", "steps", "living_street", "residential",
-    "service", "track", "unclassified", "tertiary", "secondary", "primary",
-    "road", "corridor",
+DEFAULT_PBF = Path("osm/sud92-rer-b.osm.pbf")
+DEFAULT_STATIONS = Path("data/stations-rer-b-v3.geojson")
+DEFAULT_OUTPUT = Path("data/isochrones-pietons.geojson")
+DEFAULT_REPORT = Path("data/isochrones-generation-report-v3.json")
+EXPECTED_STATIONS = 6
+CUTS = (600, 900)
+MAX_SNAP_METERS = 180.0
+ENTRANCE_RADIUS_METERS = 350.0
+
+# Highways that are not pedestrian network candidates.
+EXCLUDED_HIGHWAYS = {
+    "motorway", "motorway_link", "trunk", "trunk_link", "raceway",
+    "construction", "proposed", "abandoned", "platform", "bus_guideway",
 }
-FORBIDDEN_ACCESS = {"no", "private"}
-ALLOW_FOOT = {"yes", "designated", "permissive", "destination", "official"}
-WGS84_TO_L93 = Transformer.from_crs("EPSG:4326", "EPSG:2154", always_xy=True)
-L93_TO_WGS84 = Transformer.from_crs("EPSG:2154", "EPSG:4326", always_xy=True)
+UNPAVED = {"unpaved", "gravel", "fine_gravel", "ground", "dirt", "earth", "mud", "sand", "grass"}
 
 
-def utc_now() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+def local_projection(lon0: float, lat0: float):
+    coslat = math.cos(math.radians(lat0))
+    def fwd(lon: float, lat: float, z=None):
+        return ((lon - lon0) * 111_320.0 * coslat, (lat - lat0) * 110_540.0)
+    def inv(x: float, y: float, z=None):
+        return (lon0 + x / (111_320.0 * coslat), lat0 + y / 110_540.0)
+    return fwd, inv
 
 
-def haversine_m(a: Tuple[float, float], b: Tuple[float, float]) -> float:
-    lon1, lat1 = a; lon2, lat2 = b
-    p1, p2 = math.radians(lat1), math.radians(lat2)
-    dp, dl = p2 - p1, math.radians(lon2 - lon1)
-    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 6371008.8 * 2 * math.atan2(math.sqrt(h), math.sqrt(1 - h))
-
-
-def tags_dict(tags) -> Dict[str, str]:
-    return {str(k): str(v) for k, v in tags}
-
-
-def is_walkable(tags: Mapping[str, str]) -> bool:
-    highway = tags.get("highway", "")
-    if highway not in WALKABLE_HIGHWAYS:
+def walkable(tags) -> bool:
+    highway = tags.get("highway")
+    if not highway or highway in EXCLUDED_HIGHWAYS:
         return False
     if tags.get("area") == "yes":
         return False
-    if tags.get("foot") in FORBIDDEN_ACCESS:
+    foot = tags.get("foot")
+    access = tags.get("access")
+    if foot in {"no", "private"}:
         return False
-    if tags.get("access") in FORBIDDEN_ACCESS and tags.get("foot") not in ALLOW_FOOT:
-        return False
-    if tags.get("construction") or tags.get("proposed"):
+    if access in {"private", "no"} and foot not in {"yes", "designated", "permissive", "destination"}:
         return False
     return True
 
 
-def walking_speed(tags: Mapping[str, str], base: float) -> float:
-    speed = base
-    if tags.get("highway") == "steps": speed *= 0.62
-    elif tags.get("highway") in {"path", "track"}: speed *= 0.88
-    if tags.get("surface") in {"gravel", "fine_gravel", "unpaved", "ground", "dirt", "sand", "mud"}: speed *= 0.83
-    if tags.get("smoothness") in {"bad", "very_bad", "horrible", "very_horrible", "impassable"}: speed *= 0.72
-    return max(speed, 0.45)
+def edge_speed(tags) -> float:
+    highway = tags.get("highway", "")
+    speed = 1.35  # m/s, ordinary urban walking speed
+    if highway == "steps":
+        speed = 0.72
+    elif highway in {"path", "track"}:
+        speed = 1.15
+    elif highway in {"primary", "secondary"} and tags.get("sidewalk") in {"no", "none"}:
+        speed = 1.05
+    if tags.get("surface") in UNPAVED:
+        speed *= 0.80
+    if tags.get("lit") == "no":
+        speed *= 0.97
+    return max(speed, 0.55)
 
 
-def access_like(tags: Mapping[str, str]) -> bool:
-    if tags.get("railway") in {"subway_entrance", "station", "halt"}: return True
-    if tags.get("public_transport") in {"station", "stop_position", "platform"}: return True
-    if tags.get("entrance") and (tags.get("railway") or tags.get("public_transport")): return True
-    return False
-
-
-@dataclass
-class RawWay:
-    osm_id: int
-    nodes: List[int]
-    tags: Dict[str, str]
-
-
-class OsmData:
+class PedestrianGraph(osmium.SimpleHandler):
     def __init__(self):
-        self.coords: Dict[int, Tuple[float, float]] = {}
-        self.node_tags: Dict[int, Dict[str, str]] = {}
-        self.ways: List[RawWay] = []
+        super().__init__()
+        self.coords: dict[int, tuple[float, float]] = {}
+        self.adj: dict[int, list[tuple[int, float]]] = defaultdict(list)
+        self.edges: list[tuple[int, int]] = []
+        self.entrances: list[dict] = []
+        self.ways_seen = 0
+        self.ways_kept = 0
 
+    def node(self, n):
+        tags = n.tags
+        railway = tags.get("railway")
+        public_transport = tags.get("public_transport")
+        if railway in {"subway_entrance", "train_station_entrance", "station", "halt"} or public_transport in {"station", "stop_position"}:
+            if n.location.valid():
+                self.entrances.append({
+                    "osm_id": int(n.id), "lon": float(n.location.lon), "lat": float(n.location.lat),
+                    "name": tags.get("name", ""), "kind": railway or public_transport,
+                })
 
-def read_osm_xml(path: Path, station_centres: Sequence[Tuple[float, float]]) -> OsmData:
-    data = OsmData()
-    context = ET.iterparse(path, events=("end",))
-    for _, elem in context:
-        tag = elem.tag.rsplit("}", 1)[-1]
-        if tag == "node":
-            node_id = int(elem.attrib["id"])
-            lon, lat = float(elem.attrib["lon"]), float(elem.attrib["lat"])
-            data.coords[node_id] = (lon, lat)
-            tags = {t.attrib["k"]: t.attrib["v"] for t in elem.findall("./tag")}
-            if tags: data.node_tags[node_id] = tags
-        elif tag == "way":
-            tags = {t.attrib["k"]: t.attrib["v"] for t in elem.findall("./tag")}
-            if is_walkable(tags):
-                refs = [int(n.attrib["ref"]) for n in elem.findall("./nd")]
-                if len(refs) >= 2: data.ways.append(RawWay(int(elem.attrib["id"]), refs, tags))
-        if tag in {"node", "way"}:
-            elem.clear()
-    return data
-
-
-def read_osm_pbf(path: Path, station_centres: Sequence[Tuple[float, float]]) -> OsmData:
-    try:
-        import osmium
-    except ImportError as exc:
-        raise SystemExit("Le paquet Python 'osmium' est requis pour lire un .osm.pbf") from exc
-
-    data = OsmData(); needed = set()
-    class Ways(osmium.SimpleHandler):
-        def way(self, w):
-            tags = tags_dict(w.tags)
-            if is_walkable(tags):
-                refs = [n.ref for n in w.nodes]
-                if len(refs) >= 2:
-                    data.ways.append(RawWay(w.id, refs, tags)); needed.update(refs)
-    Ways().apply_file(str(path), locations=False)
-
-    pad = 0.0045  # about 500 m, enough to identify mapped station access objects
-    class Nodes(osmium.SimpleHandler):
-        def node(self, n):
-            if not n.location.valid(): return
-            if n.id in needed:
-                data.coords[n.id] = (n.location.lon, n.location.lat)
-            tags = tags_dict(n.tags)
-            if tags and access_like(tags):
-                lon, lat = n.location.lon, n.location.lat
-                if any(abs(lon-c[0]) <= pad and abs(lat-c[1]) <= pad for c in station_centres):
-                    data.node_tags[n.id] = tags
-                    data.coords[n.id] = (lon, lat)
-    Nodes().apply_file(str(path), locations=True)
-    return data
-
-
-def build_graph(data: OsmData, base_speed: float) -> nx.DiGraph:
-    graph = nx.DiGraph()
-    for way in data.ways:
-        speed = walking_speed(way.tags, base_speed)
-        foot_oneway = way.tags.get("oneway:foot") in {"yes", "1", "true"}
-        reverse = way.tags.get("oneway:foot") == "-1"
-        for u, v in zip(way.nodes, way.nodes[1:]):
-            if u not in data.coords or v not in data.coords: continue
-            a, b = data.coords[u], data.coords[v]
-            length = haversine_m(a, b)
-            if length <= 0 or length > 1000: continue
-            graph.add_node(u, lon=a[0], lat=a[1]); graph.add_node(v, lon=b[0], lat=b[1])
-            attrs = {"length_m": length, "time_s": length / speed, "way_id": way.osm_id,
-                     "highway": way.tags.get("highway"), "surface": way.tags.get("surface")}
-            if reverse:
-                graph.add_edge(v, u, **attrs)
+    def way(self, w):
+        self.ways_seen += 1
+        if not walkable(w.tags):
+            return
+        nodes = []
+        for n in w.nodes:
+            if n.location.valid():
+                nid = int(n.ref)
+                self.coords[nid] = (float(n.location.lon), float(n.location.lat))
+                nodes.append(nid)
+        if len(nodes) < 2:
+            return
+        self.ways_kept += 1
+        speed = edge_speed(w.tags)
+        one_way_foot = w.tags.get("oneway:foot") in {"yes", "1", "true"}
+        reverse_foot = w.tags.get("oneway:foot") == "-1"
+        for a, b in zip(nodes, nodes[1:]):
+            lon1, lat1 = self.coords[a]; lon2, lat2 = self.coords[b]
+            mx = (lon2 - lon1) * 111_320.0 * math.cos(math.radians((lat1 + lat2) / 2))
+            my = (lat2 - lat1) * 110_540.0
+            seconds = math.hypot(mx, my) / speed
+            if seconds <= 0 or seconds > 1800:
+                continue
+            if reverse_foot:
+                self.adj[b].append((a, seconds))
             else:
-                graph.add_edge(u, v, **attrs)
-                if not foot_oneway: graph.add_edge(v, u, **attrs)
-    return graph
+                self.adj[a].append((b, seconds))
+                if not one_way_foot:
+                    self.adj[b].append((a, seconds))
+            self.edges.append((a, b))
 
 
-def largest_component_nodes(graph: nx.DiGraph) -> set:
-    if not graph: return set()
-    return max(nx.weakly_connected_components(graph), key=len)
+def read_graph(pbf: Path) -> PedestrianGraph:
+    if not pbf.is_file():
+        raise FileNotFoundError(f"Extrait local introuvable: {pbf}")
+    if pbf.stat().st_size < 100_000:
+        raise RuntimeError(f"Extrait local anormalement petit ({pbf.stat().st_size} octets): {pbf}")
+    g = PedestrianGraph()
+    g.apply_file(str(pbf), locations=True, idx="flex_mem")
+    if len(g.coords) < 1_000 or len(g.edges) < 1_000:
+        raise RuntimeError(f"Réseau piéton insuffisant: {len(g.coords)} nœuds, {len(g.edges)} segments")
+    return g
 
 
-def nearest_nodes(graph: nx.DiGraph, component: set):
-    ids = list(component)
-    coords = [(graph.nodes[n]["lon"], graph.nodes[n]["lat"]) for n in ids]
-    xy = [WGS84_TO_L93.transform(lon, lat) for lon, lat in coords]
-    return ids, coords, cKDTree(xy)
-
-
-def station_accesses(station: Mapping, data: OsmData, graph: nx.DiGraph,
-                     component: set, node_ids: Sequence[int], tree: cKDTree,
-                     max_snap_m: float) -> Tuple[List[int], dict]:
-    centre = tuple(station["geometry"]["coordinates"])
-    sname = station["properties"]["name"]
-    candidates = []
-    for nid, tags in data.node_tags.items():
-        coord = data.coords.get(nid)
-        if not coord: continue
-        distance = haversine_m(centre, coord)
-        if distance <= 230 and access_like(tags):
-            candidates.append((nid, coord, tags, distance))
-
-    # Prefer entrance objects; station/platform nodes are a secondary source.
-    entrances = [c for c in candidates if c[2].get("railway") == "subway_entrance" or c[2].get("entrance")]
-    chosen = entrances or candidates
-    mode = "osm_mapped_entrances" if entrances else ("osm_station_objects" if candidates else "station_centre_fallback")
-    if not chosen: chosen = [(None, centre, {"fallback": "station_centre"}, 0.0)]
-
-    snapped, records = [], []
-    for osm_id, coord, tags, centre_distance in chosen:
-        x, y = WGS84_TO_L93.transform(*coord)
-        snap_distance, idx = tree.query((x, y), k=1)
-        node_id = int(node_ids[int(idx)])
-        record = {
-            "osm_node_id": osm_id, "input_coordinates": [round(coord[0], 7), round(coord[1], 7)],
-            "centre_distance_m": round(float(centre_distance), 1), "snapped_network_node": node_id,
-            "snap_distance_m": round(float(snap_distance), 1),
-            "tags": {k: tags[k] for k in ("name", "ref", "entrance", "railway", "public_transport", "fallback") if k in tags},
-        }
-        records.append(record)
-        if snap_distance <= max_snap_m and node_id in component: snapped.append(node_id)
-    snapped = sorted(set(snapped))
-    warnings = []
-    if mode == "station_centre_fallback": warnings.append("Aucun accès OSM explicite trouvé; centre de gare accroché au réseau piéton.")
-    if not snapped: warnings.append("Aucun accès ne respecte la distance maximale d'accrochage.")
-    if any(r["snap_distance_m"] > 50 for r in records): warnings.append("Au moins un accès est à plus de 50 m du réseau piéton retenu.")
-    return snapped, {"station": sname, "access_mode": mode, "access_count": len(snapped),
-                     "candidates": records, "warnings": warnings}
-
-
-def dijkstra(graph: nx.DiGraph, sources: Sequence[int], cutoff: float) -> Dict[int, float]:
-    distances = {s: 0.0 for s in sources}; queue = [(0.0, s) for s in sources]; heapq.heapify(queue)
-    while queue:
-        distance, u = heapq.heappop(queue)
-        if distance != distances.get(u) or distance > cutoff: continue
-        for v, attrs in graph[u].items():
-            nd = distance + attrs["time_s"]
-            if nd <= cutoff and nd < distances.get(v, float("inf")):
-                distances[v] = nd; heapq.heappush(queue, (nd, v))
-    return distances
-
-
-def reached_lines(graph: nx.DiGraph, distances: Mapping[int, float], threshold: float):
-    lines = []
-    for u, v, attrs in graph.edges(data=True):
-        du = distances.get(u)
-        if du is None or du > threshold: continue
-        a = (graph.nodes[u]["lon"], graph.nodes[u]["lat"])
-        b = (graph.nodes[v]["lon"], graph.nodes[v]["lat"])
-        remain = threshold - du
-        fraction = min(1.0, remain / attrs["time_s"]) if attrs["time_s"] else 1.0
-        if fraction <= 0: continue
-        ax, ay = WGS84_TO_L93.transform(*a); bx, by = WGS84_TO_L93.transform(*b)
-        end = (ax + (bx-ax)*fraction, ay + (by-ay)*fraction)
-        lines.append(LineString([(ax, ay), end]))
-    return lines
-
-
-def polygon_for(graph: nx.DiGraph, distances: Mapping[int, float], threshold: float,
-                corridor_m: float, close_m: float):
-    lines = reached_lines(graph, distances, threshold)
-    if not lines: raise ValueError("Aucun segment de réseau atteint")
-    metric = unary_union(lines).buffer(corridor_m, cap_style="round", join_style="round")
-    if close_m > 0: metric = metric.buffer(close_m).buffer(-close_m)
-    metric = make_valid(metric).simplify(4.0, preserve_topology=True)
-    if metric.geom_type == "GeometryCollection":
-        polys = [g for g in metric.geoms if g.geom_type in {"Polygon", "MultiPolygon"} and g.area >= 150]
-        metric = unary_union(polys)
-    return transform(L93_TO_WGS84.transform, metric), metric.area / 1_000_000
-
-
-def feature(station: Mapping, geometry, minutes: int, band: str, area_km2: float, report: Mapping) -> dict:
-    props = station["properties"]
-    return {"type": "Feature", "properties": {
-        "station_id": props["id"], "station": props["name"], "minutes": minutes,
-        "band": band, "colour": "#2f8f5b" if minutes == 10 else "#d6a21c",
-        "area_km2": round(area_km2, 3), "method": "local_osm_pedestrian_network",
-        "walking_speed_m_s": report["walking_speed_m_s"], "access_mode": report["access_mode"],
-        "access_count": report["access_count"], "generated_at": report["generated_at"],
-    }, "geometry": mapping(geometry)}
-
-
-def load_stations(path: Path) -> List[dict]:
+def load_stations(path: Path) -> list[dict]:
     obj = json.loads(path.read_text(encoding="utf-8"))
-    stations = obj["features"]
-    required = {"id", "name"}
-    for s in stations:
-        if s.get("geometry", {}).get("type") != "Point" or not required <= set(s.get("properties", {})):
-            raise SystemExit("Fichier des gares invalide")
+    stations = []
+    for f in obj.get("features", []):
+        if f.get("geometry", {}).get("type") != "Point":
+            continue
+        lon, lat = f["geometry"]["coordinates"]
+        p = f.get("properties", {})
+        stations.append({"id": p["id"], "name": p["name"], "lon": float(lon), "lat": float(lat)})
+    if len(stations) != EXPECTED_STATIONS or len({s["id"] for s in stations}) != EXPECTED_STATIONS:
+        raise RuntimeError(f"Il faut exactement {EXPECTED_STATIONS} gares distinctes; trouvé: {len(stations)}")
     return stations
 
 
-def main(argv=None) -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--pbf", required=True, type=Path, help="Extrait local .osm.pbf ou .osm/.xml")
-    parser.add_argument("--stations", type=Path, default=Path("data/stations-rer-b-v3.geojson"))
-    parser.add_argument("--output", type=Path, default=Path("data/isochrones-pietons.geojson"))
-    parser.add_argument("--report", type=Path, default=Path("data/isochrones-v3-report.json"))
-    parser.add_argument("--speed", type=float, default=1.25, help="Vitesse de base en m/s")
-    parser.add_argument("--max-snap", type=float, default=120.0)
-    parser.add_argument("--corridor", type=float, default=32.0)
-    parser.add_argument("--close", type=float, default=28.0)
-    args = parser.parse_args(argv)
-    if not args.pbf.exists(): raise SystemExit(f"Fichier OSM introuvable: {args.pbf}")
+def multi_source_dijkstra(adj, sources: Iterable[int], cutoff: float) -> dict[int, float]:
+    dist = {}
+    q = []
+    for s in set(sources):
+        dist[s] = 0.0
+        heapq.heappush(q, (0.0, s))
+    while q:
+        d, u = heapq.heappop(q)
+        if d != dist.get(u) or d > cutoff:
+            continue
+        for v, w in adj.get(u, ()):
+            nd = d + w
+            if nd <= cutoff and nd < dist.get(v, float("inf")):
+                dist[v] = nd
+                heapq.heappush(q, (nd, v))
+    return dist
+
+
+def nearest_graph_nodes(g: PedestrianGraph, station: dict, fwd, ids, tree) -> tuple[list[int], list[dict], float]:
+    sx, sy = fwd(station["lon"], station["lat"])
+    usable = []
+    evidence = []
+    for ent in g.entrances:
+        ex, ey = fwd(ent["lon"], ent["lat"])
+        station_distance = math.hypot(ex - sx, ey - sy)
+        if station_distance > ENTRANCE_RADIUS_METERS:
+            continue
+        snap_d, idx = tree.query((ex, ey), k=1)
+        if snap_d <= 90.0:
+            nid = ids[int(idx)]
+            usable.append(nid)
+            evidence.append({**ent, "station_distance_m": round(station_distance, 1), "network_snap_m": round(float(snap_d), 1), "network_node": nid})
+    if usable:
+        return sorted(set(usable)), evidence, max(e["network_snap_m"] for e in evidence)
+    snap_d, idx = tree.query((sx, sy), k=1)
+    if snap_d > MAX_SNAP_METERS:
+        raise RuntimeError(f"{station['name']}: réseau piéton le plus proche à {snap_d:.1f} m (> {MAX_SNAP_METERS:.0f} m)")
+    nid = ids[int(idx)]
+    return [nid], [{"kind": "station-centre", "network_node": nid, "network_snap_m": round(float(snap_d), 1)}], float(snap_d)
+
+
+def alpha_polygon(points_xy: list[tuple[float, float]]):
+    if len(points_xy) < 4:
+        return MultiPoint(points_xy).convex_hull.buffer(35)
+    # Deduplicate rounded projected coordinates before Delaunay.
+    pts = list(dict.fromkeys((round(x, 2), round(y, 2)) for x, y in points_xy))
+    if len(pts) < 4:
+        return MultiPoint(pts).convex_hull.buffer(35)
+    tri = Delaunay(pts)
+    polygons = []
+    max_circumradius = 260.0
+    for ia, ib, ic in tri.simplices:
+        a, b, c = pts[ia], pts[ib], pts[ic]
+        ab = math.dist(a, b); bc = math.dist(b, c); ca = math.dist(c, a)
+        area2 = abs((b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]))
+        if area2 < 1e-6:
+            continue
+        circumradius = ab * bc * ca / (2.0 * area2)
+        if circumradius <= max_circumradius:
+            polygons.append(Polygon((a, b, c)))
+    if not polygons:
+        return MultiPoint(pts).convex_hull.buffer(35)
+    geom = unary_union(polygons).buffer(22).buffer(-12)
+    return make_valid(geom)
+
+
+def polygonal(geom):
+    """Keep only polygon components after validity repairs/differences."""
+    geom = make_valid(geom)
+    if geom.geom_type in {"Polygon", "MultiPolygon"}:
+        return geom
+    if hasattr(geom, "geoms"):
+        polys = [p for p in geom.geoms if p.geom_type in {"Polygon", "MultiPolygon"}]
+        if polys:
+            return make_valid(unary_union(polys))
+    return Polygon()
+
+
+def polygon_for(dist: dict[int, float], cutoff: int, g: PedestrianGraph, fwd):
+    reachable = {nid for nid, seconds in dist.items() if seconds <= cutoff}
+    xy = [fwd(*g.coords[nid]) for nid in reachable if nid in g.coords]
+    if len(xy) < 80:
+        raise RuntimeError(f"Isochrone {cutoff}s trop pauvre: {len(xy)} nœuds")
+    geom = alpha_polygon(xy)
+    if geom.is_empty:
+        raise RuntimeError(f"Isochrone {cutoff}s vide")
+    return polygonal(geom), len(reachable)
+
+
+def atomic_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        os.replace(tmp, path)
+    except Exception:
+        try: os.unlink(tmp)
+        except FileNotFoundError: pass
+        raise
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pbf", type=Path, default=DEFAULT_PBF)
+    ap.add_argument("--stations", type=Path, default=DEFAULT_STATIONS)
+    ap.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    ap.add_argument("--report", type=Path, default=DEFAULT_REPORT)
+    args = ap.parse_args()
 
     stations = load_stations(args.stations)
-    centres = [tuple(s["geometry"]["coordinates"]) for s in stations]
-    suffix = args.pbf.name.lower()
-    data = read_osm_pbf(args.pbf, centres) if suffix.endswith((".pbf", ".osm.pbf")) else read_osm_xml(args.pbf, centres)
-    graph = build_graph(data, args.speed)
-    if graph.number_of_nodes() < 100: raise SystemExit("Réseau piéton insuffisant (<100 nœuds)")
-    component = largest_component_nodes(graph)
-    if len(component) < 100: raise SystemExit("Composante piétonne principale insuffisante")
-    node_ids, _, tree = nearest_nodes(graph, component)
-    generated = utc_now(); features = []; station_reports = []
+    lon0 = sum(s["lon"] for s in stations) / len(stations)
+    lat0 = sum(s["lat"] for s in stations) / len(stations)
+    fwd, inv = local_projection(lon0, lat0)
+    graph = read_graph(args.pbf)
+    ids = list(graph.coords)
+    tree = cKDTree([fwd(*graph.coords[nid]) for nid in ids])
 
-    for station in stations:
-        sources, access_report = station_accesses(station, data, graph, component, node_ids, tree, args.max_snap)
-        access_report.update({"generated_at": generated, "walking_speed_m_s": args.speed})
-        if not sources:
-            access_report["status"] = "ERROR"; station_reports.append(access_report); continue
-        distances = dijkstra(graph, sources, 900.0)
-        try:
-            p10, a10 = polygon_for(graph, distances, 600.0, args.corridor, args.close)
-            p15, a15 = polygon_for(graph, distances, 900.0, args.corridor, args.close)
-            if not p10.within(p15.buffer(1e-10)):
-                p15 = make_valid(p15.union(p10)); a15 = transform(WGS84_TO_L93.transform, p15).area / 1_000_000
-            ring15 = make_valid(p15.difference(p10))
-            features.append(feature(station, p10, 10, "0-10", a10, access_report))
-            features.append(feature(station, ring15, 15, "10-15", max(0.0, a15-a10), access_report))
-            access_report.update({"status": "OK", "reachable_nodes_10": sum(d <= 600 for d in distances.values()),
-                                  "reachable_nodes_15": sum(d <= 900 for d in distances.values()),
-                                  "area_10_km2": round(a10, 3), "area_15_cumulative_km2": round(a15, 3)})
-        except Exception as exc:
-            access_report.update({"status": "ERROR", "error": str(exc)})
-        station_reports.append(access_report)
+    features = []
+    station_reports = []
+    for st in stations:
+        sources, access_evidence, max_snap = nearest_graph_nodes(graph, st, fwd, ids, tree)
+        dist = multi_source_dijkstra(graph.adj, sources, max(CUTS))
+        p600m, n600 = polygon_for(dist, 600, graph, fwd)
+        p900m, n900 = polygon_for(dist, 900, graph, fwd)
+        # Projected geometries are converted back to WGS84 only after set operations.
+        p600m = polygonal(p600m)
+        p900m = polygonal(p900m)
+        ringm = polygonal(p900m.difference(p600m))
+        if ringm.is_empty or p900m.area <= p600m.area * 1.04:
+            raise RuntimeError(f"{st['name']}: la zone 15 min n'étend pas suffisamment la zone 10 min")
+        p600 = transform(inv, p600m)
+        ring = transform(inv, ringm)
+        common = {
+            "station_id": st["id"], "station_name": st["name"], "mode": "foot",
+            "source": "OpenStreetMap local PBF", "generator": "generate_isochrones_v3.py",
+        }
+        features.append({"type": "Feature", "properties": {**common, "band": "0-10", "min_seconds": 0, "max_seconds": 600}, "geometry": mapping(p600)})
+        features.append({"type": "Feature", "properties": {**common, "band": "10-15", "min_seconds": 600, "max_seconds": 900}, "geometry": mapping(ring)})
+        station_reports.append({
+            "station_id": st["id"], "station_name": st["name"], "source_nodes": sources,
+            "access_evidence": access_evidence, "maximum_snap_m": round(max_snap, 1),
+            "reachable_nodes_600s": n600, "reachable_nodes_900s": n900,
+        })
+        print(f"{st['name']}: {n600} nœuds à 10 min; {n900} à 15 min; {len(sources)} accès")
 
-    root = {"type": "FeatureCollection", "name": "Isochrones piétons RER B — Sud 92 — V3",
-            "metadata": {"status": "GENERATED" if len(features) == 2*len(stations) else "PARTIAL",
-                         "generated_at": generated, "source_file": args.pbf.name,
-                         "source": "OpenStreetMap local extract", "overpass_used": False,
-                         "external_runtime_api": False, "walking_speed_m_s": args.speed,
-                         "feature_count": len(features), "station_count": len(stations),
-                         "bands": {"10": "0–10 minutes", "15": "10–15 minutes"}},
-            "features": features}
-    report = {"schema_version": 3, "status": root["metadata"]["status"], "generated_at": generated,
-              "input": str(args.pbf), "overpass_used": False,
-              "graph": {"nodes": graph.number_of_nodes(), "directed_edges": graph.number_of_edges(),
-                        "main_component_nodes": len(component), "walkable_ways": len(data.ways)},
-              "stations": station_reports}
-    args.output.parent.mkdir(parents=True, exist_ok=True); args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(root, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    ok = len(features) == 2 * len(stations)
-    print(f"V3: {len(features)} polygones, {len(stations)} gares, {graph.number_of_nodes()} nœuds, status={root['metadata']['status']}")
-    return 0 if ok else 2
+    generated = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+    collection = {
+        "type": "FeatureCollection",
+        "name": "Isochrones piétons RER B — Sud 92",
+        "metadata": {
+            "status": "GENERATED", "generated_at": generated, "feature_count": len(features),
+            "station_count": len(stations), "bands_seconds": list(CUTS), "pbf": args.pbf.as_posix(),
+            "offline_generation": True,
+        },
+        "features": features,
+    }
+    report = {
+        "status": "GENERATED", "generated_at": generated, "pbf": args.pbf.as_posix(),
+        "pbf_bytes": args.pbf.stat().st_size, "graph_nodes": len(graph.coords),
+        "graph_edges": len(graph.edges), "ways_seen": graph.ways_seen, "ways_kept": graph.ways_kept,
+        "stations": station_reports,
+    }
+    atomic_json(args.output, collection)
+    atomic_json(args.report, report)
+    print(f"OK: {len(features)} géométries écrites dans {args.output}")
+    return 0
 
 
 if __name__ == "__main__":
