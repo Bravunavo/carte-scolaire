@@ -1,0 +1,59 @@
+{
+  "version": "4.0.0",
+  "generated_at": "2026-12-03",
+  "scope": ["Sceaux", "Bourg-la-Reine", "Antony", "Hauts-de-Seine"],
+  "sources": [
+    {
+      "id": "antony-primary-lookup",
+      "levels": ["maternelle", "elementaire"],
+      "commune": "Antony",
+      "title": "Rechercher une école",
+      "publisher": "Ville d'Antony",
+      "url": "https://www.ville-antony.fr/recherche-ecole",
+      "integration": "official-link",
+      "note": "Le moteur communal officiel doit confirmer l'affectation. Aucun polygone GeoJSON communal réutilisable n'est inclus."
+    },
+    {
+      "id": "sceaux-primary-map",
+      "levels": ["maternelle", "elementaire"],
+      "commune": "Sceaux",
+      "title": "Plan de Sceaux - secteurs scolaires",
+      "publisher": "Ville de Sceaux",
+      "published": "2023-11",
+      "url": "https://www.sceaux.fr/sites/default/files/2023-12/plan-de-sceaux-secteurs-2024.pdf",
+      "integration": "official-link",
+      "note": "Plan PDF officiel, non géoréférencé. Vérifier auprès de la Ville qu'aucune modification plus récente ne s'applique à l'adresse."
+    },
+    {
+      "id": "blr-primary-map-2026",
+      "levels": ["maternelle", "elementaire"],
+      "commune": "Bourg-la-Reine",
+      "title": "Carte scolaire 2026",
+      "publisher": "Ville de Bourg-la-Reine",
+      "url": "https://www.espace-citoyens.net/bourg-la-reine/espace-citoyens/App_Ressources/fichiers_mairie/documents/Enfance/planscolaire2026V2.pdf",
+      "integration": "street-and-number-rules",
+      "note": "Les listes officielles de voies et les tranches de numéros sont intégrées dans ameliorations-v4.js."
+    },
+    {
+      "id": "hds-college-sectors",
+      "levels": ["college"],
+      "commune": "Hauts-de-Seine",
+      "title": "Carte scolaire des collèges publics (secteurs)",
+      "publisher": "Département des Hauts-de-Seine",
+      "dataset_url": "https://opendata.hauts-de-seine.fr/explore/assets/fr-229200506-carte-scolaire-colleges-publics-secteurs/",
+      "map_url": "https://experience.arcgis.com/experience/7d810cf362f44b0ab5d41f7158b4eda9",
+      "integration": "live-geojson",
+      "note": "La couche est chargée à la demande. Le Département précise que la carte est indicative et que la délibération fait foi."
+    },
+    {
+      "id": "depp-results",
+      "levels": ["college", "lycee"],
+      "title": "Indicateurs de résultats des collèges et des lycées",
+      "publisher": "DEPP - Ministère de l'Éducation nationale",
+      "url": "https://www.education.gouv.fr/depp/les-indicateurs-de-resultats-des-colleges-et-des-lycees-377729",
+      "integration": "metrics-already-present-in-schools-geojson",
+      "note": "La V4 affiche les indicateurs séparément et ne calcule pas de note globale."
+    }
+  ],
+  "legal_notice": "Les résultats cartographiques sont indicatifs. L'affectation administrative et la délibération compétente font foi."
+}
