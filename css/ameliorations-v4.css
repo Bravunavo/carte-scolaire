@@ -1,0 +1,78 @@
+/* Carte scolaire Sud 92 - interface V4 */
+.csv4-control {
+  width: min(390px, calc(100vw - 28px));
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  background: rgba(255,255,255,.97);
+  color: #18322a;
+  border: 1px solid #dce7e2;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(21,48,40,.18);
+  font: 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.csv4-control summary {
+  cursor: pointer;
+  padding: 11px 13px;
+  font-weight: 750;
+  font-size: 14px;
+  color: #123d31;
+  background: #edf8f3;
+  border-radius: 12px 12px 0 0;
+}
+.csv4-block,.csv4-address-form { padding: 11px 13px; }
+.csv4-block { border-bottom: 1px solid #e4ece8; }
+.csv4-control label { display:block; margin-bottom:5px; font-weight:700; }
+.csv4-control select,.csv4-control input[type="search"] {
+  width:100%; box-sizing:border-box; min-height:36px;
+  border:1px solid #b9cbc4; border-radius:7px; background:white;
+  padding:7px 9px; color:#18322a; font:inherit;
+}
+.csv4-control select:focus,.csv4-control input:focus { outline:3px solid rgba(38,144,100,.18); border-color:#278b63; }
+.csv4-control small { display:block; margin-top:5px; color:#587168; }
+.csv4-address-form > div:first-of-type { display:grid; grid-template-columns:1fr auto; gap:6px; }
+.csv4-address-form button {
+  border:0; border-radius:7px; padding:7px 12px; cursor:pointer;
+  background:#176a4b; color:white; font:700 13px/1 system-ui,sans-serif;
+}
+.csv4-address-form button:hover { background:#10583d; }
+.csv4-check { display:flex!important; gap:7px; align-items:flex-start; margin:10px 0 2px; font-weight:600!important; }
+.csv4-check input { margin-top:3px; }
+.csv4-address-output { display:block; margin-top:10px; }
+.csv4-found { margin:0 0 8px; padding:8px 9px; border-radius:7px; background:#f2f5f4; }
+.csv4-found b { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:#5a7169; }
+.csv4-result { margin:7px 0; padding:8px 9px; border-left:4px solid #82938d; background:#f7f9f8; border-radius:5px; }
+.csv4-result b { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:#51675f; }
+.csv4-result strong,.csv4-result span { display:block; margin-top:2px; }
+.csv4-result.ok { border-left-color:#21865d; background:#edf8f3; }
+.csv4-result.warn { border-left-color:#c48b16; background:#fff8e8; }
+.csv4-result.info { border-left-color:#5678a5; background:#f1f5fb; }
+.csv4-source-links { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+.csv4-source-links a,.csv4-quality a { color:#116b4b; font-weight:700; text-decoration:underline; text-underline-offset:2px; }
+.csv4-legal { margin:9px 0 0; color:#6a766f; font-size:11px; }
+.csv4-loading { color:#536b62; }
+
+.csv4-quality {
+  margin-top:10px; padding:10px; border:1px solid #d9e6e0;
+  border-radius:9px; background:#fbfdfc; font:12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.csv4-quality header { display:flex; flex-direction:column; margin-bottom:7px; }
+.csv4-quality header span { color:#267657; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+.csv4-quality header strong { font-size:13px; color:#183b30; }
+.csv4-metric { display:flex; justify-content:space-between; gap:10px; align-items:center; margin:5px 0; }
+.csv4-metric-bar { display:block; }
+.csv4-metric-bar > div:first-child { display:flex; justify-content:space-between; gap:10px; }
+.csv4-bar { height:5px; overflow:hidden; margin-top:3px; background:#e1e8e5; border-radius:99px; }
+.csv4-bar i { display:block; height:100%; background:linear-gradient(90deg,#2a8f67,#5fbf8f); border-radius:99px; }
+.csv4-delta { min-width:48px; padding:2px 6px; border-radius:99px; text-align:center; }
+.csv4-delta.positive { color:#11663f; background:#dff5e9; }
+.csv4-delta.negative { color:#8a4d0e; background:#fff0cf; }
+.csv4-delta.neutral { color:#4c625a; background:#edf1ef; }
+.csv4-quality p { margin:8px 0 4px; color:#4d625a; }
+.csv4-quality small { color:#697d75; }
+
+@media (max-width: 720px) {
+  .csv4-control { width:calc(100vw - 78px); max-height:52vh; }
+}
+@media print {
+  .csv4-control { display:none!important; }
+}
